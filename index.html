@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b32">
+<title>24 días para ti ❤️</title>
+<style>
+:root{--pine:#173b32;--pine2:#245344;--cream:#fff8ed;--gold:#d8b46a;--rose:#b85d68;--ink:#27352e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 10% 10%,#fff9ee 0,#f4e9d8 42%,#e7ddcc 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px}
+header{text-align:center;padding:42px 18px 22px;background:linear-gradient(145deg,#102e27,#245344);color:#fff8ed;position:relative;overflow:hidden}
+header:after{content:"✦  ·  ❄  ·  ✦";display:block;color:#e8d19a;letter-spacing:15px;margin-top:17px}
+.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e8d19a}
+h1{font-size:clamp(35px,8vw,62px);font-weight:400;margin:13px 0 8px}
+.subtitle{font-size:17px;line-height:1.5;max-width:520px;margin:0 auto;color:#f4e9d8}
+.counter{display:inline-block;margin-top:20px;border:1px solid #d8b46a88;border-radius:30px;padding:9px 16px;font:12px Arial,sans-serif;letter-spacing:1px;color:#f8e8c3}
+main{max-width:980px;margin:0 auto;padding:30px 18px 60px}
+.intro{text-align:center;max-width:620px;margin:0 auto 26px;line-height:1.65;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.door{min-height:142px;border:1px solid #d6c39e;border-radius:15px;background:linear-gradient(145deg,#245344,#173b32);color:#fff8ed;box-shadow:0 7px 18px #19382b22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.door:before{content:"";position:absolute;inset:7px;border:1px solid #e4c98288;border-radius:10px;pointer-events:none}
+.door:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 12px 22px #19382b30}
+.door:disabled{cursor:not-allowed;filter:saturate(.72);opacity:.82}
+.door .num{font-size:35px;color:#f0d99e}
+.door .label{font:11px Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+.door .symbol{font-size:18px}
+.door.opened{background:linear-gradient(145deg,#fffaf1,#f1e3cc);color:var(--pine);border-color:#c8a967}
+.door.opened .num{color:var(--rose)}
+.door.opened:before{border-color:#c8a96799}
+.door.today{outline:3px solid #d8b46a;outline-offset:3px}
+.note{text-align:center;font:12px Arial,sans-serif;color:#6e746b;margin:18px 0 0}
+footer{text-align:center;padding:20px;color:#6e746b;font-size:13px}
+.modal{position:fixed;inset:0;background:#10251fd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal.show{display:flex}
+.paper{width:min(100%,520px);max-height:88vh;overflow:auto;background:var(--cream);border-radius:18px;padding:30px 25px 26px;text-align:center;position:relative;box-shadow:0 20px 70px #0005;border:1px solid #d7bd83}
+.paper:before{content:"";position:absolute;inset:9px;border:1px solid #d9c69f;border-radius:12px;pointer-events:none}
+.close{position:absolute;right:17px;top:14px;border:0;background:transparent;font-size:25px;color:#6e746b;cursor:pointer;z-index:1}
+.daytag{font:11px Arial,sans-serif;letter-spacing:3px;color:#9c7840;text-transform:uppercase;margin-top:10px}
+#modalTitle{font-size:30px;font-weight:400;color:var(--pine);margin:12px 0}
+#modalText{font-size:17px;line-height:1.75;white-space:pre-line;margin:0 auto 18px;max-width:410px}
+#modalExtra img{max-width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin:8px 0}
+#modalExtra a{display:inline-block;color:#8e4550;margin:10px;font:14px Arial,sans-serif}
+.small{font:12px Arial,sans-serif;color:#7a7b70;margin-top:22px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:118px}.door .num{font-size:30px}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Un pequeño regalo para ti</div>
+  <h1>24 días contigo</h1>
+  <p class="subtitle">Una sorpresa por cada día que nos acerca a Navidad.</p>
+  <div class="counter" id="counter">24 sorpresas esperándote ✨</div>
+</header>
+<main>
+  <p class="intro">Hay regalos que no se envuelven. Este está hecho de palabras, recuerdos y pequeños momentos. Abre una puertita cada mañana… preparé cada una pensando en ti. ❤️</p>
+  <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
+  <p class="note">Las puertas se desbloquean cada día a las 7:00 a. m. (hora de tu dispositivo).</p>
+</main>
+<footer>Hecho con cariño, especialmente para ti. ✦</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <article class="paper">
+  <button class="close" id="close" aria-label="Cerrar">×</button>
+  <div class="daytag" id="modalDay"></div>
+  <h2 id="modalTitle"></h2>
+  <p id="modalText"></p>
+  <div id="modalExtra"></div>
+  <div class="small">Una sorpresa más de las 24. ❤️</div>
+ </article>
+</div>
+<script>
+// PERSONALIZA AQUÍ: cambia los textos, añade enlaces de fotos y tu canción.
+// Para una foto: image: "https://..." (usa un enlace público directo a la imagen).
+// Para la canción: link: "https://..." (Spotify, YouTube, etc.).
+const surprises = [
+ {title:"Un comienzo bonito",text:"Día 1: quería empezar este calendario recordándote algo sencillo: me encanta tenerte en mi vida. Que hoy tengas un día tan bonito como los momentos que compartimos."},
+ {title:"Una razón para sonreír",text:"Día 2: tienes una forma muy tuya de hacer que un día normal se vuelva especial. Ojalá hoy encuentres muchas razones para sonreír."},
+ {title:"Vale por un abrazo",text:"Día 3: este vale se puede canjear por un abrazo largo, de esos que hacen que todo vaya un poquito mejor. No tiene fecha de vencimiento."},
+ {title:"Nuestro recuerdo",text:"Día 4: hoy quiero que recuerdes uno de nuestros momentos favoritos. Yo guardo esos pequeños instantes con muchísimo cariño.",image:""},
+ {title:"Una misión",text:"Día 5: tu actividad de hoy es elegir una canción que te ponga de buen humor y escucharla sin hacer nada más. Después me cuentas cuál elegiste."},
+ {title:"Algo que admiro",text:"Día 6: admiro tu manera de ser, tus ocurrencias y esos detalles que quizá tú no notas, pero que hacen que seas una persona muy especial."},
+ {title:"Vale por una cita",text:"Día 7: vale por una cita planeada entre los dos. Tú eliges el plan y yo pongo las ganas de pasar un buen rato contigo."},
+ {title:"Una canción para ti",text:"Día 8: esta canción me hace pensar en ti. Escúchala cuando tengas un ratito y acuérdate de este pequeño regalo.",link:""},
+ {title:"Un deseo",text:"Día 9: deseo que nunca te falten motivos para ilusionarte, personas que te quieran bien y momentos que te hagan sentir orgullosa de ti."},
+ {title:"Pausa bonita",text:"Día 10: hoy tómate un ratito para descansar, respirar y hacer algo que disfrutes. No todo tiene que ser productivo; también mereces tranquilidad."},
+ {title:"Tres cosas",text:"Día 11: tres cosas que me encantan de compartir contigo: nuestras conversaciones, nuestras risas y la confianza de poder ser nosotros mismos."},
+ {title:"Foto del día",text:"Día 12: una imagen puede guardar un montón de historias. Esta es una de las que quiero conservar.",image:""},
+ {title:"Vale por algo rico",text:"Día 13: vale por tu antojo favorito. Cuando quieras, elegimos algo rico y lo disfrutamos juntos."},
+ {title:"Tu superpoder",text:"Día 14: tienes el superpoder de hacer especiales algunas cosas muy simples. Nunca subestimes lo mucho que vale tu forma de ser."},
+ {title:"Un mini reto",text:"Día 15: mándame una foto de algo que te haya alegrado el día. Puede ser cualquier cosa: el cielo, tu comida o una tontería que te hizo reír."},
+ {title:"Gracias",text:"Día 16: gracias por tu tiempo, por escucharme, por compartir tus días conmigo y por todos esos detalles que hacen que esto sea bonito."},
+ {title:"Vale por elegir",text:"Día 17: hoy tú eliges: película, serie, paseo o una tarde de conversación. El plan es pasar tiempo juntos."},
+ {title:"Un cumplido",text:"Día 18: espero que hoy te mires con la misma amabilidad con la que yo veo todas las cosas buenas que hay en ti. Eres mucho más de lo que a veces crees."},
+ {title:"Nuestro próximo plan",text:"Día 19: pensemos en algo nuevo para hacer juntos. No tiene que ser enorme; a veces los mejores recuerdos empiezan con un plan sencillo."},
+ {title:"Un audio especial",text:"Día 20: aquí puedes añadir un enlace a un audio tuyo diciéndole algo bonito. Grábalo con tu voz y pega aquí un enlace privado o público.",link:""},
+ {title:"Un deseo navideño",text:"Día 21: que esta Navidad te traiga calma, alegría, momentos en familia y muchas razones para sentirte querida."},
+ {title:"Vale por una sorpresa",text:"Día 22: vale por una pequeña sorpresa preparada por mí. No necesitas saber qué es todavía… solo aceptar el misterio."},
+ {title:"Ya casi es Navidad",text:"Día 23: gracias por formar parte de mis días. Ojalá sigamos creando recuerdos, aprendiendo y riéndonos de nuestras ocurrencias."},
+ {title:"Feliz Navidad ❤️",text:"Día 24: esta es la última puerta, pero no el final de las sorpresas. Mi regalo favorito no cabe en una caja: son todos los momentos bonitos que todavía nos quedan por vivir. Feliz Navidad. ❤️",image:""}
+];
+const calendar=document.getElementById('calendar');
+const modal=document.getElementById('modal');
+const extra=document.getElementById('modalExtra');
+const now=new Date();
+const currentDay=(now.getMonth()===11)?now.getDate():0;
+let opened=0;
+function isUnlocked(day){
+  if(now.getMonth()!==11) return false;
+  const unlock=new Date(now.getFullYear(),11,day,7,0,0,0);
+  return now>=unlock;
+}
+function showSurprise(day){
+  const item=surprises[day-1];
+  document.getElementById('modalDay').textContent=`Diciembre · Día ${day}`;
+  document.getElementById('modalTitle').textContent=item.title;
+  document.getElementById('modalText').textContent=item.text;
+  extra.innerHTML='';
+  if(item.image){const img=document.createElement('img');img.src=item.image;img.alt='Recuerdo especial';extra.appendChild(img);}
+  if(item.link){const a=document.createElement('a');a.href=item.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir mi sorpresa ♫';extra.appendChild(a);}
+  modal.classList.add('show');
+}
+surprises.forEach((item,index)=>{
+ const day=index+1, unlocked=isUnlocked(day);
+ const button=document.createElement('button');
+ button.className='door'+(unlocked?' opened':'')+(day===currentDay?' today':'');
+ button.disabled=!unlocked;
+ button.innerHTML=`<span class="num">${String(day).padStart(2,'0')}</span><span class="symbol">${unlocked?'✦':'🔒'}</span><span class="label">${unlocked?'Abrir sorpresa':'Próximamente'}</span>`;
+ button.setAttribute('aria-label',unlocked?`Abrir día ${day}`:`Día ${day}, bloqueado`);
+ button.addEventListener('click',()=>showSurprise(day));
+ calendar.appendChild(button);
+ if(unlocked)opened++;
+});
+document.getElementById('counter').textContent=`${opened} de 24 sorpresas desbloqueadas ✨`;
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+</script>
+</body>
+</html>
