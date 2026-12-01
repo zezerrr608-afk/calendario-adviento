@@ -97,6 +97,19 @@ footer{color:#e2c3bb}
 /* FINAL NAVIDENO DEL DIA 24 */
 #modal.grand-finale{background:radial-gradient(ellipse at center,#7b2948ed,#260916f2);overflow:hidden}#modal.grand-finale .paper{z-index:5;border:3px solid #d9b66f;box-shadow:0 0 0 5px #f7e4b533,0 20px 80px #16040dcc}#modal.grand-finale .paper:before{border-color:#d9b66f}#modal.grand-finale #modalTitle{color:#a52d50}.party-decor{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}.party-decor .kiss{position:absolute;font-size:clamp(25px,5vw,43px);filter:drop-shadow(0 3px 5px #21081766);animation:kissFloat 3s ease-in-out infinite}.party-decor .kiss:nth-child(1){left:5%;top:16%}.party-decor .kiss:nth-child(2){right:6%;top:19%;animation-delay:.5s}.party-decor .kiss:nth-child(3){left:8%;bottom:17%;animation-delay:1s}.party-decor .kiss:nth-child(4){right:7%;bottom:15%;animation-delay:1.4s}.party-decor .kiss:nth-child(5){left:22%;top:7%;font-size:27px}.party-decor .kiss:nth-child(6){right:23%;bottom:6%;font-size:29px}.party-decor .firework{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe7a8;box-shadow:0 0 0 5px #ffe7a822,0 0 25px 10px #ffcf72;animation:firework 1.8s ease-out infinite}.party-decor .firework:nth-child(7){left:17%;top:35%}.party-decor .firework:nth-child(8){right:18%;top:39%;animation-delay:.6s}.party-decor .firework:nth-child(9){left:50%;top:10%;animation-delay:1.1s}.party-decor .confetti{position:absolute;top:-15px;width:8px;height:13px;border-radius:2px;animation:confettiFall var(--fall,4s) linear infinite;animation-delay:var(--delay,0s);left:var(--left)}@keyframes firework{0%{opacity:0;transform:scale(.1)}35%{opacity:1;transform:scale(1);box-shadow:0 -35px 0 -2px #f6d68e,25px -25px 0 -2px #e99bb0,35px 0 0 -2px #fff0c2,25px 25px 0 -2px #e8b6d2,0 35px 0 -2px #f6d68e,-25px 25px 0 -2px #e99bb0,-35px 0 0 -2px #fff0c2,-25px -25px 0 -2px #e8b6d2}100%{opacity:0;transform:scale(1.25)}}@keyframes confettiFall{0%{transform:translateY(-5vh) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translateY(110vh) rotate(760deg);opacity:.9}}@keyframes kissFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}@media(prefers-reduced-motion:reduce){.party-decor *{animation:none!important}}
 
+/* MARCOS DECORATIVOS PARA LAS SORPRESAS PERSONALIZADAS */
+.modal.flower-welcome .paper{border:2px solid #a8d8e9;box-shadow:0 18px 55px #153b5266}
+.modal.flower-welcome .paper:before{border:2px dashed #b9dfeb}
+.modal.flower-welcome .paper:after{content:"❀  🌼  ❀  🌷  ❀  🌼  ❀";display:block;color:#77b5d0;letter-spacing:5px;font-size:22px;margin-top:16px}
+.modal.paw-day .paper{border:2px solid #292323}
+.modal.paw-day .paper:before{border:2px dotted #4a4141}
+.modal.paw-day .paper:after{content:"🐾  🐾  🐾  🐾";display:block;color:#171313;filter:grayscale(1);font-size:22px;letter-spacing:8px;margin-top:15px}
+.modal.anniversary-day .paper{border:3px solid #c94759;box-shadow:0 0 0 4px #e8a5aa55,0 18px 55px #32101e66}
+.modal.anniversary-day .paper:before{border:2px solid #e9b5b5}
+.modal.anniversary-day .daytag{color:#b52e45}
+.modal.anniversary-day #modalTitle{color:#a52642}
+.modal.anniversary-day .paper:after{content:"♥  11  ♥";display:block;color:#b52e45;font-size:25px;letter-spacing:6px;margin-top:14px}
+ 
 /* PERSONALIZACIONES SOLICITADAS PARA RUBI */
 .door:nth-child(1){background:linear-gradient(145deg,#d9edf2,#a8d2e2);border-color:#b9e0e8;color:#31566a}
 .door:nth-child(1) .num,.door:nth-child(1) .label{color:#31566a}
@@ -187,7 +200,10 @@ function addLink(url,label){
 }
 function showSurprise(day){
  const item=surprises[day-1];
- modal.classList.remove('grand-finale');
+ modal.classList.remove('grand-finale','flower-welcome','paw-day','anniversary-day');
+ if(day===1)modal.classList.add('flower-welcome');
+ if(day===6)modal.classList.add('paw-day');
+ if(day===13)modal.classList.add('anniversary-day');
  const oldParty=document.querySelector('.party-decor');if(oldParty)oldParty.remove();
  document.getElementById('modalDay').textContent='Diciembre · Día '+day+' · Para Rubi';
  document.getElementById('modalTitle').textContent=item.title;
@@ -225,8 +241,8 @@ surprises.forEach((item,index)=>{
  if(unlocked)opened++;
 });
 document.getElementById('counter').textContent=opened+' de 24 sorpresas desbloqueadas ♡';
-document.getElementById('close').addEventListener('click',()=>{modal.classList.remove('show','grand-finale');const p=document.querySelector('.party-decor');if(p)p.remove();});
-modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('show','grand-finale');const p=document.querySelector('.party-decor');if(p)p.remove();}});
+document.getElementById('close').addEventListener('click',()=>{modal.classList.remove('show','grand-finale','flower-welcome','paw-day','anniversary-day');const p=document.querySelector('.party-decor');if(p)p.remove();});
+modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('show','grand-finale','flower-welcome','paw-day','anniversary-day');const p=document.querySelector('.party-decor');if(p)p.remove();}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('show','grand-finale');const p=document.querySelector('.party-decor');if(p)p.remove();}});
 </script>
 </body>
