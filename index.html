@@ -50,13 +50,56 @@ footer{text-align:center;padding:24px;color:#987eaa;font-size:13px}
 .small{font:12px Arial,sans-serif;color:#ad96b5;margin-top:20px}
 @media(max-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:122px}.door .num{font-size:31px}header:before{left:2%}header:after{right:2%}}
 @media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{font-size:15px}}
+
+/* NUEVO DISEÑO: guinda, regalos y cintas doradas */
+:root{--lilac:#d8b8ca;--lilac-deep:#7b243c;--pink:#f3c9d2;--pink-deep:#b66b79;--white:#fff8f0;--ink:#5a2635;--soft:#f8e8e5}
+body{background:radial-gradient(ellipse at top,#793047 0%,#4b1427 58%,#35101f 100%);color:#fff5eb;font-family:Georgia,'Times New Roman',serif}
+body:before{opacity:.16;background-image:radial-gradient(#f6dcae 1px,transparent 1px);background-size:28px 28px}
+header{background:transparent;color:#f7dfb5;padding:48px 18px 26px}
+header:before,header:after{content:"✧  ♡  ✧";color:#e9c88e;opacity:.55}
+.eyebrow{color:#e8c98e;letter-spacing:6px}
+h1{font-family:Georgia,serif;text-transform:uppercase;letter-spacing:clamp(5px,1.5vw,12px);font-size:clamp(25px,6vw,43px);color:#f0d7a5;text-shadow:none;margin:16px 0 8px}
+.subtitle{font-size:clamp(34px,8vw,58px);font-style:italic;color:#fff0e8}
+.signature{color:#f2d8c9}.counter{border-color:#c8a66e;color:#f3dcb1;background:#ffffff0b}
+main{max-width:850px;padding:20px 16px 55px}
+.intro{color:#f9e9e3}.intro strong{color:#efc6cd}
+.ribbon{color:#e6c48a}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;grid-auto-flow:dense}
+.door{min-height:148px;border:1px solid #d5b67e;border-radius:9px;background:linear-gradient(135deg,#9d3448,#6e1e36 70%);color:#fff4df;box-shadow:0 9px 20px #1c071455;position:relative}
+.door:before{inset:0;border:0;border-radius:0;background:linear-gradient(90deg,transparent 43%,#d8bc8a 44%,#d8bc8a 55%,transparent 56%),linear-gradient(0deg,transparent 42%,#d8bc8a 43%,#d8bc8a 55%,transparent 56%);opacity:.9}
+.door:after{content:"";position:absolute;width:24px;height:24px;top:10px;left:calc(50% - 12px);border:2px solid #f2dfbd;border-radius:50% 50% 0 50%;transform:rotate(45deg);box-shadow:8px -8px 0 -2px #f2dfbd}
+.door .num{position:absolute;bottom:12px;left:13px;font-size:25px;color:#fff1db;z-index:1}
+.door .symbol{position:absolute;right:12px;bottom:12px;z-index:1;font-size:19px}
+.door .label{position:absolute;top:13px;right:10px;z-index:1;color:#f6e4c7;font-size:8px}
+.door:nth-child(3n){background:linear-gradient(135deg,#c47d86,#9d4359)}
+.door:nth-child(4n){background:linear-gradient(135deg,#ead9c5,#c7a77e);color:#592238}
+.door:nth-child(4n) .num,.door:nth-child(4n) .label{color:#592238}
+.door:nth-child(5n+1){grid-row:span 1;min-height:178px}
+.door:nth-child(7n+2){min-height:125px}
+.door:nth-child(24){grid-column:span 2;grid-row:span 2;min-height:310px;background:linear-gradient(135deg,#e9d3a4,#b88b4d);border:2px solid #f6e8c9;color:#592238}
+.door:nth-child(24):before{background:linear-gradient(90deg,transparent 42%,#fff9ed 43%,#fff9ed 57%,transparent 58%),linear-gradient(0deg,transparent 42%,#fff9ed 43%,#fff9ed 57%,transparent 58%)}
+.door:nth-child(24):after{border-color:#fff9ed;box-shadow:8px -8px 0 -2px #fff9ed}
+.door:nth-child(24) .num{font-size:42px;color:#592238}
+.door:nth-child(24) .label{top:18px;right:14px;color:#592238;font-size:11px;letter-spacing:2px}
+.door:nth-child(24) .label:before{content:"EL GRAN DÍA · "}
+.door.opened{filter:brightness(1.12)}
+.door.today{outline:2px solid #f4dba7}
+.note{color:#e9c9c4}.love-note{background:#ffffff12;border-color:#d4b47c;color:#fff0e6}
+footer{color:#e2c3bb}
+.paper{background:#fff8f0;border-color:#d7b77e;color:#592238}
+.paper:before{border-color:#ead9b9}
+#modalTitle{color:#8a2945}#modalText{color:#633246}
+#modalExtra a{color:#74253c;background:#f8e9e4;border-color:#e5c4b7}
+@media(max-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:132px}.door:nth-child(24){grid-column:span 2;min-height:270px}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.door:nth-child(24){grid-column:span 2;min-height:245px}}
+
 </style>
 </head>
 <body>
 <header>
- <div class="eyebrow">Un calendario hecho para ti</div>
- <h1>Rubi ♡</h1>
- <p class="subtitle">24 pequeñas sorpresas, un montón de recuerdos y todo el cariño de Zezé.</p>
+ <div class="eyebrow">CALENDARIO DE ADVIENTO</div>
+ <h1>para rubi</h1>
+ <p class="subtitle">♡</p>
  <div class="signature">para mi amorcito, mi quesito y mi niña hermosa ✧</div>
  <div class="counter" id="counter">24 puertitas llenas de cariño ♡</div>
 </header>
@@ -141,7 +184,7 @@ surprises.forEach((item,index)=>{
  const day=index+1,unlocked=isUnlocked(day),button=document.createElement('button');
  button.className='door'+(unlocked?' opened':'')+(day===currentDay?' today':'');
  button.disabled=!unlocked;
- button.innerHTML='<span class="num">'+String(day).padStart(2,'0')+'</span><span class="symbol">'+(unlocked?(item.sticker||'♡'):'♡')+'</span><span class="label">'+(unlocked?'Abrir sorpresa':'Para después')+'</span>';
+ button.innerHTML='<span class="num">'+String(day).padStart(2,'0')+'</span><span class="symbol">'+(unlocked?(item.sticker||'♡'):'♡')+'</span><span class="label">'+(day===24?'':'')+(unlocked?'Abrir':'')+'</span>';
  button.setAttribute('aria-label',unlocked?'Abrir día '+day:'Día '+day+', todavía cerrado');
  button.addEventListener('click',()=>showSurprise(day));
  calendar.appendChild(button);
