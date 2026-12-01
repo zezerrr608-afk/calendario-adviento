@@ -3,63 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#173b32">
-<title>24 días para ti ❤️</title>
+<meta name="theme-color" content="#f4dff2">
+<title>Para Rubi, con amor — Zezé ♡</title>
 <style>
-:root{--pine:#173b32;--pine2:#245344;--cream:#fff8ed;--gold:#d8b46a;--rose:#b85d68;--ink:#27352e}
+:root{--lilac:#cbb2e8;--lilac-deep:#8d70b7;--pink:#f3bfd5;--pink-deep:#c978a0;--white:#fffaff;--ink:#594b68;--soft:#f9edf7}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 10% 10%,#fff9ee 0,#f4e9d8 42%,#e7ddcc 100%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px}
-header{text-align:center;padding:42px 18px 22px;background:linear-gradient(145deg,#102e27,#245344);color:#fff8ed;position:relative;overflow:hidden}
-header:after{content:"✦  ·  ❄  ·  ✦";display:block;color:#e8d19a;letter-spacing:15px;margin-top:17px}
-.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e8d19a}
-h1{font-size:clamp(35px,8vw,62px);font-weight:400;margin:13px 0 8px}
-.subtitle{font-size:17px;line-height:1.5;max-width:520px;margin:0 auto;color:#f4e9d8}
-.counter{display:inline-block;margin-top:20px;border:1px solid #d8b46a88;border-radius:30px;padding:9px 16px;font:12px Arial,sans-serif;letter-spacing:1px;color:#f8e8c3}
-main{max-width:980px;margin:0 auto;padding:30px 18px 60px}
-.intro{text-align:center;max-width:620px;margin:0 auto 26px;line-height:1.65;font-size:16px}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:linear-gradient(145deg,#fffaff 0%,#f8eaf5 48%,#eee5fb 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#fff 1.5px,transparent 1.5px);background-size:25px 25px}
+header{position:relative;text-align:center;padding:44px 18px 30px;background:linear-gradient(145deg,#bda5df,#e9b9d1 65%,#f5d8e7);color:#fffaff;overflow:hidden}
+header:before,header:after{content:"♡  ✧  ♡";position:absolute;font-size:clamp(25px,5vw,46px);opacity:.45;top:25px}
+header:before{left:5%}header:after{right:5%}
+.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#fffaff}
+h1{font-size:clamp(38px,8vw,66px);font-weight:400;margin:15px 0 7px;text-shadow:0 3px 12px #8b659044}
+.subtitle{font-size:17px;line-height:1.55;max-width:550px;margin:0 auto;color:#fffaff}
+.signature{font-size:15px;margin-top:12px;color:#fff}
+.counter{display:inline-block;margin-top:20px;border:1px solid #fff9;border-radius:30px;padding:9px 17px;font:12px Arial,sans-serif;letter-spacing:1px;color:#fff;background:#ffffff20}
+main{max-width:1000px;margin:0 auto;padding:30px 18px 55px;position:relative}
+.intro{max-width:690px;margin:0 auto 24px;text-align:center;font-size:16px;line-height:1.8}
+.intro strong{color:var(--pink-deep)}
+.ribbon{text-align:center;margin:12px auto 24px;color:var(--lilac-deep);font-size:14px;letter-spacing:1px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.door{min-height:142px;border:1px solid #d6c39e;border-radius:15px;background:linear-gradient(145deg,#245344,#173b32);color:#fff8ed;box-shadow:0 7px 18px #19382b22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
-.door:before{content:"";position:absolute;inset:7px;border:1px solid #e4c98288;border-radius:10px;pointer-events:none}
-.door:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 12px 22px #19382b30}
-.door:disabled{cursor:not-allowed;filter:saturate(.72);opacity:.82}
-.door .num{font-size:35px;color:#f0d99e}
-.door .label{font:11px Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
-.door .symbol{font-size:18px}
-.door.opened{background:linear-gradient(145deg,#fffaf1,#f1e3cc);color:var(--pine);border-color:#c8a967}
-.door.opened .num{color:var(--rose)}
-.door.opened:before{border-color:#c8a96799}
-.door.today{outline:3px solid #d8b46a;outline-offset:3px}
-.note{text-align:center;font:12px Arial,sans-serif;color:#6e746b;margin:18px 0 0}
-footer{text-align:center;padding:20px;color:#6e746b;font-size:13px}
-.modal{position:fixed;inset:0;background:#10251fd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.door{min-height:145px;border:1px solid #e6cde5;border-radius:19px;background:linear-gradient(145deg,#c6afe4,#e8bfd8);color:#fff;box-shadow:0 8px 18px #a982bd26;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.door:before{content:"";position:absolute;inset:7px;border:1px solid #fff9;border-radius:13px;pointer-events:none}
+.door:hover:not(:disabled){transform:translateY(-4px) rotate(-.5deg);box-shadow:0 13px 24px #a982bd3b}
+.door:disabled{cursor:not-allowed;filter:saturate(.75);opacity:.86}
+.door .num{font-size:37px;color:#fff}
+.door .symbol{font-size:21px}
+.door .label{font:10px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.door.opened{background:linear-gradient(145deg,#fffaff,#f9e4ef);color:var(--lilac-deep);border-color:#d9b9e7}
+.door.opened .num{color:var(--pink-deep)}
+.door.today{outline:3px solid #d79ac0;outline-offset:3px}
+.note{text-align:center;font:12px Arial,sans-serif;color:#927d9b;margin:20px 0 0;line-height:1.6}
+.love-note{max-width:680px;margin:32px auto 0;padding:18px 20px;border:1px dashed #d7b6df;border-radius:18px;background:#ffffff9c;text-align:center;line-height:1.7}
+footer{text-align:center;padding:24px;color:#987eaa;font-size:13px}
+.modal{position:fixed;inset:0;background:#44334fc9;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
 .modal.show{display:flex}
-.paper{width:min(100%,520px);max-height:88vh;overflow:auto;background:var(--cream);border-radius:18px;padding:30px 25px 26px;text-align:center;position:relative;box-shadow:0 20px 70px #0005;border:1px solid #d7bd83}
-.paper:before{content:"";position:absolute;inset:9px;border:1px solid #d9c69f;border-radius:12px;pointer-events:none}
-.close{position:absolute;right:17px;top:14px;border:0;background:transparent;font-size:25px;color:#6e746b;cursor:pointer;z-index:1}
-.daytag{font:11px Arial,sans-serif;letter-spacing:3px;color:#9c7840;text-transform:uppercase;margin-top:10px}
-#modalTitle{font-size:30px;font-weight:400;color:var(--pine);margin:12px 0}
-#modalText{font-size:17px;line-height:1.75;white-space:pre-line;margin:0 auto 18px;max-width:410px}
-#modalExtra img{max-width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin:8px 0}
-#modalExtra a{display:inline-block;color:#8e4550;margin:10px;font:14px Arial,sans-serif}
-.small{font:12px Arial,sans-serif;color:#7a7b70;margin-top:22px}
-@media(max-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:118px}.door .num{font-size:30px}}
-@media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.paper{width:min(100%,560px);max-height:90vh;overflow:auto;background:var(--white);border-radius:23px;padding:32px 26px 25px;text-align:center;position:relative;box-shadow:0 22px 70px #2e1c3d55;border:2px solid #e7cce6}
+.paper:before{content:"";position:absolute;inset:9px;border:1px solid #ead8ef;border-radius:16px;pointer-events:none}
+.close{position:absolute;right:18px;top:13px;border:0;background:transparent;font-size:27px;color:#a28bb0;cursor:pointer;z-index:1}
+.daytag{font:11px Arial,sans-serif;letter-spacing:3px;color:var(--pink-deep);text-transform:uppercase;margin-top:8px}
+#modalTitle{font-size:clamp(25px,6vw,34px);font-weight:400;color:var(--lilac-deep);margin:13px 0}
+#modalText{font-size:17px;line-height:1.8;white-space:pre-line;margin:0 auto 17px;max-width:450px}
+#modalExtra img{max-width:100%;max-height:270px;object-fit:cover;border-radius:15px;margin:9px 0;border:4px solid #f5e3f1}
+#modalExtra a{display:inline-block;color:#9b5f8a;background:#f9eaf4;border:1px solid #ebcce1;border-radius:22px;padding:10px 15px;margin:7px;font:13px Arial,sans-serif;text-decoration:none}
+#modalExtra .placeholder{padding:14px;border-radius:14px;background:#fbf1f8;color:#a18aaa;font:13px Arial,sans-serif;margin:10px 0}
+.small{font:12px Arial,sans-serif;color:#ad96b5;margin-top:20px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:122px}.door .num{font-size:31px}header:before{left:2%}header:after{right:2%}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{font-size:15px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="eyebrow">Un pequeño regalo para ti</div>
-  <h1>24 días contigo</h1>
-  <p class="subtitle">Una sorpresa por cada día que nos acerca a Navidad.</p>
-  <div class="counter" id="counter">24 sorpresas esperándote ✨</div>
+ <div class="eyebrow">Un calendario hecho para ti</div>
+ <h1>Rubi ♡</h1>
+ <p class="subtitle">24 pequeñas sorpresas, un montón de recuerdos y todo el cariño de Zezé.</p>
+ <div class="signature">para mi amorcito, mi quesito y mi niña hermosa ✧</div>
+ <div class="counter" id="counter">24 puertitas llenas de cariño ♡</div>
 </header>
 <main>
-  <p class="intro">Hay regalos que no se envuelven. Este está hecho de palabras, recuerdos y pequeños momentos. Abre una puertita cada mañana… preparé cada una pensando en ti. ❤️</p>
-  <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
-  <p class="note">Las puertas se desbloquean cada día a las 7:00 a. m. (hora de tu dispositivo).</p>
+ <p class="intro">Amor, esta es una cajita de diciembre hecha con pedacitos de nuestra historia. Desde aquel <strong>30 de marzo</strong> en que por fin hablamos, hasta cada abrazo, cada beso y cada plan que todavía nos falta vivir. Abre una puertita cada día; la preparé pensando en ti. ♡</p>
+ <div class="ribbon">୨୧ · ositos, estrellitas y mucho amor · ୨୧</div>
+ <section class="grid" id="calendar" aria-label="Calendario de Adviento para Rubi"></section>
+ <p class="note">Una puertita nueva cada día desde las 7:00 a. m. (hora de tu dispositivo).<br>Si hoy todavía no se desbloquea, vuelve a entrar después de esa hora. ♡</p>
+ <div class="love-note">Un recordatorio importante: no importa si el día fue largo o complicado, siempre voy a querer encontrar un ratito para ti.<br><strong>Con amor, Zezé ♡</strong></div>
 </main>
-<footer>Hecho con cariño, especialmente para ti. ✦</footer>
+<footer>hecho con muchísimo cariño para Rubi · diciembre ♡</footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
  <article class="paper">
   <button class="close" id="close" aria-label="Cerrar">×</button>
@@ -67,72 +75,79 @@ footer{text-align:center;padding:20px;color:#6e746b;font-size:13px}
   <h2 id="modalTitle"></h2>
   <p id="modalText"></p>
   <div id="modalExtra"></div>
-  <div class="small">Una sorpresa más de las 24. ❤️</div>
+  <div class="small">un besito para ti · de Zezé ♡</div>
  </article>
 </div>
 <script>
-// PERSONALIZA AQUÍ: cambia los textos, añade enlaces de fotos y tu canción.
-// Para una foto: image: "https://..." (usa un enlace público directo a la imagen).
-// Para la canción: link: "https://..." (Spotify, YouTube, etc.).
+// PERSONALIZACIÓN DE ZEZE:
+// Puedes añadir tus fotos pegando un enlace público directo en image: "https://..."
+// Puedes añadir un audio tuyo en audio: "https://..." (por ejemplo, un enlace compartido).
+// Los enlaces de canciones abren una búsqueda para encontrar la versión que escuchan.
 const surprises = [
- {title:"Un comienzo bonito",text:"Día 1: quería empezar este calendario recordándote algo sencillo: me encanta tenerte en mi vida. Que hoy tengas un día tan bonito como los momentos que compartimos."},
- {title:"Una razón para sonreír",text:"Día 2: tienes una forma muy tuya de hacer que un día normal se vuelva especial. Ojalá hoy encuentres muchas razones para sonreír."},
- {title:"Vale por un abrazo",text:"Día 3: este vale se puede canjear por un abrazo largo, de esos que hacen que todo vaya un poquito mejor. No tiene fecha de vencimiento."},
- {title:"Nuestro recuerdo",text:"Día 4: hoy quiero que recuerdes uno de nuestros momentos favoritos. Yo guardo esos pequeños instantes con muchísimo cariño.",image:""},
- {title:"Una misión",text:"Día 5: tu actividad de hoy es elegir una canción que te ponga de buen humor y escucharla sin hacer nada más. Después me cuentas cuál elegiste."},
- {title:"Algo que admiro",text:"Día 6: admiro tu manera de ser, tus ocurrencias y esos detalles que quizá tú no notas, pero que hacen que seas una persona muy especial."},
- {title:"Vale por una cita",text:"Día 7: vale por una cita planeada entre los dos. Tú eliges el plan y yo pongo las ganas de pasar un buen rato contigo."},
- {title:"Una canción para ti",text:"Día 8: esta canción me hace pensar en ti. Escúchala cuando tengas un ratito y acuérdate de este pequeño regalo.",link:""},
- {title:"Un deseo",text:"Día 9: deseo que nunca te falten motivos para ilusionarte, personas que te quieran bien y momentos que te hagan sentir orgullosa de ti."},
- {title:"Pausa bonita",text:"Día 10: hoy tómate un ratito para descansar, respirar y hacer algo que disfrutes. No todo tiene que ser productivo; también mereces tranquilidad."},
- {title:"Tres cosas",text:"Día 11: tres cosas que me encantan de compartir contigo: nuestras conversaciones, nuestras risas y la confianza de poder ser nosotros mismos."},
- {title:"Foto del día",text:"Día 12: una imagen puede guardar un montón de historias. Esta es una de las que quiero conservar.",image:""},
- {title:"Vale por algo rico",text:"Día 13: vale por tu antojo favorito. Cuando quieras, elegimos algo rico y lo disfrutamos juntos."},
- {title:"Tu superpoder",text:"Día 14: tienes el superpoder de hacer especiales algunas cosas muy simples. Nunca subestimes lo mucho que vale tu forma de ser."},
- {title:"Un mini reto",text:"Día 15: mándame una foto de algo que te haya alegrado el día. Puede ser cualquier cosa: el cielo, tu comida o una tontería que te hizo reír."},
- {title:"Gracias",text:"Día 16: gracias por tu tiempo, por escucharme, por compartir tus días conmigo y por todos esos detalles que hacen que esto sea bonito."},
- {title:"Vale por elegir",text:"Día 17: hoy tú eliges: película, serie, paseo o una tarde de conversación. El plan es pasar tiempo juntos."},
- {title:"Un cumplido",text:"Día 18: espero que hoy te mires con la misma amabilidad con la que yo veo todas las cosas buenas que hay en ti. Eres mucho más de lo que a veces crees."},
- {title:"Nuestro próximo plan",text:"Día 19: pensemos en algo nuevo para hacer juntos. No tiene que ser enorme; a veces los mejores recuerdos empiezan con un plan sencillo."},
- {title:"Un audio especial",text:"Día 20: aquí puedes añadir un enlace a un audio tuyo diciéndole algo bonito. Grábalo con tu voz y pega aquí un enlace privado o público.",link:""},
- {title:"Un deseo navideño",text:"Día 21: que esta Navidad te traiga calma, alegría, momentos en familia y muchas razones para sentirte querida."},
- {title:"Vale por una sorpresa",text:"Día 22: vale por una pequeña sorpresa preparada por mí. No necesitas saber qué es todavía… solo aceptar el misterio."},
- {title:"Ya casi es Navidad",text:"Día 23: gracias por formar parte de mis días. Ojalá sigamos creando recuerdos, aprendiendo y riéndonos de nuestras ocurrencias."},
- {title:"Feliz Navidad ❤️",text:"Día 24: esta es la última puerta, pero no el final de las sorpresas. Mi regalo favorito no cabe en una caja: son todos los momentos bonitos que todavía nos quedan por vivir. Feliz Navidad. ❤️",image:""}
+ {title:"Para empezar diciembre",text:"Mi Rubi, mi amorcito: quería que la primera puertita te recordara cuánto me alegra tenerte en mi vida. Ojalá diciembre te trate bonito. Y si algún día no lo hace, aquí tienes a tu Zezé para recordarte lo especial que eres. ♡",sticker:"♡"},
+ {title:"Aquel 30 de marzo",text:"¿Te acuerdas de aquel 30 de marzo? Yo quería hablarte desde hacía tiempo y cuando por fin se dio la oportunidad, fue demasiado bonito. Después me contaste que tú ya me habías visto por Instagram cuando estabas mirando quiénes serían tus nuevos compañeros… y que, de alguna manera, ya te habías ilusionado conmigo. Me encanta pensar que los dos nos encontramos mucho antes de empezar a hablar. ♡",sticker:"✧"},
+ {title:"Un vale por abrazo apretadito",text:"Este vale se canjea por uno de esos abrazos tuyos que hacen que el mundo se quede quietito un momento. Sin apuro, sin mirar la hora. Solo nosotros dos. ♡",sticker:"ʕ•ᴥ•ʔ"},
+ {title:"La tarde de Amy",text:"Todavía guardo esa primera salida juntos a tu parque: sentados en los bancos, agarraditos de la mano, dándonos besitos y viendo a Amy correr por todos lados. Fue una tarde preciosa. Si pudiera guardar una tarde en un frasquito, sería esa. ♡",sticker:"🌷",image:""},
+ {title:"Una canción: Demorado",text:"Esta canción queda apartada para ti. Escúchala y piensa en nosotros, en nuestras conversaciones y en todas esas cosas que sentimos y a veces no sabemos explicar.",link:"https://open.spotify.com/search/DPOS%20Demorado%203%2F30",linkLabel:"Buscar Demorado — DPOS ♫",sticker:"♫"},
+ {title:"Mi niña hermosa",text:"Me encanta llamarte amor, amolcito, amorito, amore, niña, mi vida, mvd… podría llenar todo el calendario con tus apodos. Pero mi favorito siempre será el que me salga justo cuando te veo y me acuerdo de cuánto te quiero. ♡",sticker:"୨୧"},
+ {title:"Un cuadrito para tu pared",text:"Vale por una mini cita artística: elegimos una frase bonita, la decoramos con lila y rosa y hacemos un cuadrito para ti. Mi propuesta para escribir: «Qué bonito coincidir contigo».",sticker:"♡"},
+ {title:"Órbita",text:"Hoy toca una canción para nuestro pequeño universo. Porque a veces siento que tenemos nuestro propio mundo, lleno de bromas, apodos y momentos que solo nosotros entendemos.",link:"https://open.spotify.com/search/Los%20Cafres%20Orbita",linkLabel:"Buscar Órbita — Los Cafres ♫",sticker:"☾"},
+ {title:"El abrazo que no quería terminar",text:"Hay un recuerdo que guardo con muchísimo cariño: cuando estábamos en tu camita, me abrazaste fuerte, me consentiste y me diste besitos. Me puse sentimental de felicidad y, cuando lloré, me abrazaste todavía más fuerte. Gracias por hacerme sentir tan querido. Nunca voy a olvidar ese momento, amor. ♡",sticker:"ʕっ•ᴥ•ʔっ"},
+ {title:"Vale por una salida al parque",text:"Plan oficial: una tarde en el parque, caminar sin apuro, sentarnos juntitos, conversar y mirar a Amy jugar si se puede. Tú eliges el día; yo llevo las ganas de estar contigo. ♡",sticker:"🌸"},
+ {title:"Cariño",text:"Esta canción tiene un lugarcito especial en este calendario. Te la dedico con todo mi cariño, mi Rubi. Gracias por ser parte de mis días.",link:"https://open.spotify.com/search/The%20Marias%20Carino",linkLabel:"Buscar Cariño — The Marías ♫",sticker:"♫"},
+ {title:"Una foto, mil recuerdos",text:"Aquí va una foto nuestra. Cada vez que la mires, acuérdate de que ese momento también vive guardadito en mi memoria.",image:"",sticker:"📷"},
+ {title:"El día de nuestro aniversario",text:"El 11 de abril es una fecha que quiero cuidar siempre: nuestro día. Y este diciembre cumplimos ocho meses desde aquel comienzo. Ocho meses de conocernos más, de crear recuerdos y de aprender a querernos a nuestra manera. Feliz ocho meses, mi amor. ♡",sticker:"11 ♡"},
+ {title:"Vale por una tarde creativa",text:"Hoy podemos dibujar, pintar o decorar algo juntos. Puede ser un cuadrito con «te amo», una nube con estrellitas o dos ositos tomados de la mano. No importa si queda chuequito: lo importante es hacerlo juntos.",sticker:"🎨"},
+ {title:"Nuestro diccionario secreto",text:"Pan con queso, te con pan con queso, quesito, pan jamón y queso, chamor, chamoy, kuka, kaka, tonota, tonoto… Si alguien leyera nuestros mensajes sin contexto, no entendería nada. Y eso me encanta. Tenemos un idioma que es muy nuestro. ♡",sticker:"🧀"},
+ {title:"Un audio de Zezé",text:"Esta puertita es para que escuches mi voz. Quiero dejarte un audio diciéndote algo que puedas volver a escuchar cuando me extrañes. (Zezé: pega aquí el enlace de tu audio cuando lo tengas).",audio:"",sticker:"🎧"},
+ {title:"La vez que me pediste que no me fuera",text:"Me acuerdo de cuando estaba por irme a mi marinera porque ya iba tarde y tú me agarraste fuerte, me abrazaste y me dijiste que no me fuera. Fue un gesto tan tierno que me hizo sentir querido de verdad. Ese recuerdo se quedó conmigo, mi amor. ♡",sticker:"♡"},
+ {title:"Guillerma y su día especial",text:"Un saludito para Guillerma, que llegó a tu vida el 6 de julio, justo en tu cumpleaños. Me gusta que tus recuerdos también tengan patitas y bigotitos. Hoy la sorpresa es una tarde de fotos y mimos para tu gatito. 🐾",sticker:"🐱"},
+ {title:"Vale por una cita sorpresa",text:"Yo organizo una salida sencilla y bonita: puede ser un paseo, un postrecito, una visita a un lugar lindo o sentarnos a conversar. Tú solo tienes que venir con tu sonrisa. ♡",sticker:"🎀"},
+ {title:"Una frase para guardar",text:"«De todas las casualidades bonitas, tú eres mi favorita». Quiero que tengas esta frase en un cuadrito, una notita o donde puedas verla cuando quieras.",sticker:"✧"},
+ {title:"Un día de ositos",text:"Misión kawaii: elegir nuestro osito favorito, dibujarlo o buscar un sticker bonito y ponerle una frase. Puede ser un osito abrazando un corazón con este mensaje: «aquí siempre tienes un abrazo».",sticker:"ʕ•ᴥ•ʔ"},
+ {title:"Una promesa pequeñita",text:"No te prometo que todos los días serán perfectos. Sí quiero prometerte que voy a seguir cuidando nuestros momentos, escuchándote, riéndome contigo y buscando maneras bonitas de demostrarte lo mucho que te quiero. ♡",sticker:"♡"},
+ {title:"Nuestro álbum secreto",text:"Hoy toca elegir tres recuerdos favoritos: uno que nos haga reír, uno que nos dé ternura y uno que queramos repetir. Podemos hacer nuestro propio mini álbum con esas fotos. Te quiero, mi quesito.",image:"",sticker:"📸"},
+ {title:"Feliz Navidad, mi Rubi",text:"Mi amor, llegamos a la última puertita. Empezamos con una oportunidad para hablar aquel 30 de marzo y terminamos este calendario recordando todo lo bonito que hemos vivido desde entonces. Gracias por aquella primera conversación, por tu forma de abrazarme, por las tardes en el parque, por Amy, por nuestras canciones y por todos nuestros apodos absurdos. Feliz Navidad, amorcito. Ojalá nos queden muchísimas páginas y calendarios por compartir. Te quiero mucho. — Zezé ♡",sticker:"🎄♡",image:""}
 ];
 const calendar=document.getElementById('calendar');
 const modal=document.getElementById('modal');
 const extra=document.getElementById('modalExtra');
 const now=new Date();
-const currentDay=(now.getMonth()===11)?now.getDate():0;
+const currentDay=now.getMonth()===11?now.getDate():0;
 let opened=0;
 function isUnlocked(day){
-  if(now.getMonth()!==11) return false;
-  const unlock=new Date(now.getFullYear(),11,day,7,0,0,0);
-  return now>=unlock;
+ if(now.getMonth()!==11)return false;
+ return now>=new Date(now.getFullYear(),11,day,7,0,0,0);
+}
+function addLink(url,label){
+ if(!url)return;
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;extra.appendChild(a);
 }
 function showSurprise(day){
-  const item=surprises[day-1];
-  document.getElementById('modalDay').textContent=`Diciembre · Día ${day}`;
-  document.getElementById('modalTitle').textContent=item.title;
-  document.getElementById('modalText').textContent=item.text;
-  extra.innerHTML='';
-  if(item.image){const img=document.createElement('img');img.src=item.image;img.alt='Recuerdo especial';extra.appendChild(img);}
-  if(item.link){const a=document.createElement('a');a.href=item.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir mi sorpresa ♫';extra.appendChild(a);}
-  modal.classList.add('show');
+ const item=surprises[day-1];
+ document.getElementById('modalDay').textContent='Diciembre · Día '+day+' · Para Rubi';
+ document.getElementById('modalTitle').textContent=item.title;
+ document.getElementById('modalText').textContent=item.text;
+ extra.innerHTML='';
+ if(item.sticker){const s=document.createElement('div');s.className='placeholder';s.textContent=item.sticker+'  un detallito para ti  '+item.sticker;extra.appendChild(s);}
+ if(item.image){const img=document.createElement('img');img.src=item.image;img.alt='Un recuerdo de Rubi y Zezé';extra.appendChild(img);}
+ if(item.image==='' && [4,12,23,24].includes(day)){const p=document.createElement('div');p.className='placeholder';p.textContent='♡ Zezé: aquí puedes añadir una foto de ustedes ♡';extra.appendChild(p);}
+ if(item.link)addLink(item.link,item.linkLabel||'Abrir canción ♫');
+ if(item.audio)addLink(item.audio,'Escuchar audio de Zezé 🎧');
+ if(item.audio===''){const p=document.createElement('div');p.className='placeholder';p.textContent='♡ Espacio reservado para tu audio, Zezé ♡';extra.appendChild(p);}
+ modal.classList.add('show');
 }
 surprises.forEach((item,index)=>{
- const day=index+1, unlocked=isUnlocked(day);
- const button=document.createElement('button');
+ const day=index+1,unlocked=isUnlocked(day),button=document.createElement('button');
  button.className='door'+(unlocked?' opened':'')+(day===currentDay?' today':'');
  button.disabled=!unlocked;
- button.innerHTML=`<span class="num">${String(day).padStart(2,'0')}</span><span class="symbol">${unlocked?'✦':'🔒'}</span><span class="label">${unlocked?'Abrir sorpresa':'Próximamente'}</span>`;
- button.setAttribute('aria-label',unlocked?`Abrir día ${day}`:`Día ${day}, bloqueado`);
+ button.innerHTML='<span class="num">'+String(day).padStart(2,'0')+'</span><span class="symbol">'+(unlocked?(item.sticker||'♡'):'♡')+'</span><span class="label">'+(unlocked?'Abrir sorpresa':'Para después')+'</span>';
+ button.setAttribute('aria-label',unlocked?'Abrir día '+day:'Día '+day+', todavía cerrado');
  button.addEventListener('click',()=>showSurprise(day));
  calendar.appendChild(button);
  if(unlocked)opened++;
 });
-document.getElementById('counter').textContent=`${opened} de 24 sorpresas desbloqueadas ✨`;
+document.getElementById('counter').textContent=opened+' de 24 sorpresas desbloqueadas ♡';
 document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
