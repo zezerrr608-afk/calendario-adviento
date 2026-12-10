@@ -226,6 +226,32 @@ html{scroll-behavior:smooth}
  .countdown-panel,.feature-section{margin:22px auto;padding:19px 13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.surprise-art,.gift-interaction *{animation:none!important;transition:none!important}}
+
+/* NUEVA CAPA: PROGRESO, CARTAS, HISTORIA Y CONSTELACIÓN */
+.progress-panel,.story-panel,.memory-sky{max-width:720px;margin:28px auto;padding:22px 18px;border:1px solid #d4b47c;border-radius:20px;background:linear-gradient(145deg,#ffffff16,#ffffff08);color:#fff0e6;text-align:center;box-sizing:border-box}
+.progress-track{height:12px;border-radius:20px;background:#fff2e8;overflow:hidden;margin:14px auto 8px;max-width:520px;border:1px solid #d9bd91}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#d9a8bc,#f4d48d);border-radius:20px;transition:width .6s ease}
+.progress-caption{font-size:12px;color:#f0d9d0}
+.story-list{max-width:540px;margin:18px auto 0;text-align:left;position:relative;padding-left:20px}
+.story-list:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:#d8b77e}
+.story-item{position:relative;padding:0 0 18px 18px;line-height:1.55;color:#f7e5df;font-size:13px}
+.story-item:before{content:"";position:absolute;left:-18px;top:4px;width:9px;height:9px;border-radius:50%;background:#e7c58b;box-shadow:0 0 0 4px #e7c58b28}
+.story-item strong{display:block;color:#f2d8ac;font-size:14px;margin-bottom:3px}
+.sky-stars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:490px;margin:18px auto}
+.sky-star{min-height:86px;border:1px solid #d4b47c66;border-radius:15px;background:radial-gradient(circle at 50% 15%,#f8e4b633,transparent 55%),#21101f;color:#f8dfaa;padding:10px 5px;cursor:pointer;font-size:25px;transition:transform .25s,box-shadow .25s}
+.sky-star:hover,.sky-star:focus-visible{transform:translateY(-3px);box-shadow:0 0 18px #e8c77c55}
+.sky-star small{display:block;font:11px Arial,sans-serif;color:#f2d8d0;margin-top:5px}
+.typewriter-caret:after{content:"▍";animation:caretBlink .8s steps(2,start) infinite;color:#b77c9c}
+@keyframes caretBlink{to{visibility:hidden}}
+.cat-emoji{animation:catFloat 2.6s ease-in-out infinite}
+@keyframes catFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.cat-emoji.petted{animation:catHappy .55s ease}
+@keyframes catHappy{0%,100%{transform:rotate(0) scale(1)}35%{transform:rotate(-13deg) scale(1.16)}70%{transform:rotate(10deg) scale(1.12)}}
+.cat-reaction{font-size:20px;min-height:26px;letter-spacing:5px;animation:revealIn .3s ease}
+.finale-extra{margin:18px auto 4px;padding:16px;border:1px solid #d8b77e;border-radius:17px;background:linear-gradient(145deg,#fff8eb,#f6e4e8);color:#75324b;max-width:420px}
+.finale-extra button{border:1px solid #bd8e75;border-radius:24px;padding:10px 16px;background:#7e3048;color:#fff7ed;cursor:pointer}
+.finale-wish{margin:12px 0 0;line-height:1.7;font-size:14px}
+@media(max-width:560px){.progress-panel,.story-panel,.memory-sky{padding:18px 13px;margin:20px auto}.sky-stars{gap:7px}.sky-star{min-height:76px;font-size:22px}}
 </style>
 </head>
 <body>
@@ -243,6 +269,35 @@ html{scroll-behavior:smooth}
  <p class="note">Las puertitas del 1 al 23 se abren desde las 7:00 a. m. El día 24 tiene una sorpresa especial: se desbloquea a las 12:00 a. m. del 25 de diciembre. ♡</p>
  <div class="love-note">Un recordatorio importante: no importa si el día fue largo o complicado, siempre voy a querer encontrar un ratito para ti.<br><strong>Con amor, Zezé ♡</strong></div>
 
+
+ <section class="progress-panel" aria-label="Progreso del calendario">
+  <div class="feature-kicker">CADA REGALO CUENTA</div><h2>Descubriendo nuestra historia ♡</h2>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-caption" id="progressCaption">0 de 24 sorpresas descubiertas</div>
+ </section>
+ <section class="story-panel" id="ourStory">
+  <div class="feature-kicker">ASÍ EMPEZÓ TODO</div><h2>Nuestra pequeña línea del tiempo ✨</h2>
+  <div class="story-list">
+   <div class="story-item"><strong>Antes del 30 de marzo</strong>Nos habíamos notado desde antes, incluso sin conocernos todavía.</div>
+   <div class="story-item"><strong>30 de marzo</strong>Por fin empezamos a hablar y descubrimos que la curiosidad era mutua.</div>
+   <div class="story-item"><strong>Nuestro primer paseo</strong>Una tarde en el parque, las bancas, las manos juntitas y Amy corriendo alrededor.</div>
+   <div class="story-item"><strong>Cada día 11</strong>Una fecha que se volvió nuestra y que seguimos celebrando mes a mes.</div>
+   <div class="story-item"><strong>Lo que viene</strong>Más paseos, fotos espontáneas, abrazos y recuerdos que todavía no existen.</div>
+  </div>
+ </section>
+ <section class="memory-sky" id="memorySky">
+  <div class="feature-kicker">UN CIELO HECHO DE RECUERDOS</div><h2>Nuestra constelación ♡</h2>
+  <p class="feature-copy">Toca cada estrellita para descubrir un recuerdo.</p>
+  <div class="sky-stars">
+   <button class="sky-star" type="button" data-memory="Desde antes de hablar ya nos habíamos llamado la atención. Qué bonita coincidencia.">✦<small>El comienzo</small></button>
+   <button class="sky-star" type="button" data-memory="El 30 de marzo: el día en que por fin empezamos a hablar.">✧<small>30 de marzo</small></button>
+   <button class="sky-star" type="button" data-memory="Aquella tarde en el parque con las manos juntitas y Amy corriendo feliz.">✦<small>El paseo</small></button>
+   <button class="sky-star" type="button" data-memory="Ese abrazo que me hizo sentir tan querida y que todavía recuerdo.">✧<small>Un abrazo</small></button>
+   <button class="sky-star" type="button" data-memory="Cada día 11 suma un capítulo más a nuestra historia.">✦<small>Día 11</small></button>
+   <button class="sky-star" type="button" data-memory="La estrella más bonita todavía está por encenderse: todos los recuerdos que nos faltan.">✧<small>Lo que viene</small></button>
+  </div>
+  <p id="starMessage" class="feature-copy" aria-live="polite">Elige una estrella para iluminar un recuerdo. ✨</p>
+ </section>
  <section class="countdown-panel" aria-live="polite">
   <div class="feature-kicker">UNA CUENTA REGRESIVA ESPECIAL</div>
   <h2>Hasta nuestro gran día ✨</h2>
@@ -490,8 +545,17 @@ function addGiftInteraction(day,host){
  btn.addEventListener('click',()=>{reveal.hidden=false;reveal.textContent=giftInteractions[day-1][1];wrap.classList.add('is-open');btn.textContent='♡ Sorpresa descubierta';btn.disabled=true;const sparkle=document.createElement('span');sparkle.className='interaction-sparkle';sparkle.textContent=['✦','♡','✧','💗'][day%4];wrap.appendChild(sparkle);});
  wrap.append(btn,reveal);host.appendChild(wrap);
 }
+
+const progressKey='rubi-advent-discovered-v1';
+function getDiscovered(){try{return JSON.parse(localStorage.getItem(progressKey)||'[]').filter(n=>Number.isInteger(n)&&n>=1&&n<=24);}catch(e){return [];}}
+function markDiscovered(day){const found=new Set(getDiscovered());found.add(day);try{localStorage.setItem(progressKey,JSON.stringify([...found].sort((a,b)=>a-b)));}catch(e){}updateProgress();}
+function updateProgress(){const n=getDiscovered().length;document.getElementById('progressFill').style.width=(n/24*100)+'%';document.getElementById('progressCaption').textContent=n+' de 24 sorpresas descubiertas ♡';}
+updateProgress();
+document.querySelectorAll('.sky-star').forEach((star,index)=>star.addEventListener('click',()=>{star.textContent='✦';star.classList.add('lit');document.getElementById('starMessage').textContent=star.dataset.memory;const msg=document.getElementById('starMessage');msg.animate?.([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:350});}));
+function typeLetter(element,content){if(![1,16,22,24].includes(Number(document.getElementById('modalDay').textContent.match(/Día (\d+)/)?.[1])))return;const text=content;element.textContent='';element.classList.add('typewriter-caret');let i=0;const step=()=>{i=Math.min(i+3,text.length);element.textContent=text.slice(0,i);if(i<text.length)window.setTimeout(step,18);else element.classList.remove('typewriter-caret');};step();}
 function showSurprise(day){
  const item=surprises[day-1];
+ markDiscovered(day);
  modal.classList.remove('grand-finale','flower-welcome','paw-day','anniversary-day');
  if(day===1)modal.classList.add('flower-welcome');
  if(day===6||day===18)modal.classList.add('paw-day');
@@ -500,6 +564,7 @@ function showSurprise(day){
  document.getElementById('modalDay').textContent='Diciembre · Día '+day+' · Para Rubi';
  document.getElementById('modalTitle').textContent=item.title;
  document.getElementById('modalText').textContent=item.text;
+ if([1,16,22,24].includes(day))typeLetter(document.getElementById('modalText'),item.text);
  extra.innerHTML='';
  const art=document.createElement('div');art.className='surprise-art';art.textContent=item.sticker||'♡';extra.appendChild(art);
  if(item.detail){const d=document.createElement('div');d.className='surprise-detail';d.textContent=item.detail;extra.appendChild(d);}
@@ -512,6 +577,10 @@ function showSurprise(day){
  const nav=document.createElement('div');nav.className='modal-nav';if(day>1&&isUnlocked(day-1)){const prev=document.createElement('button');prev.textContent='← Día anterior';prev.addEventListener('click',()=>showSurprise(day-1));nav.appendChild(prev);}if(day<24&&isUnlocked(day+1)){const next=document.createElement('button');next.textContent='Siguiente día →';next.addEventListener('click',()=>showSurprise(day+1));nav.appendChild(next);}if(nav.children.length)extra.appendChild(nav);
  if(day===24){
   modal.classList.add('grand-finale');
+  const finale=document.createElement('section');finale.className='finale-extra';
+  const reveal=document.createElement('button');reveal.type='button';reveal.textContent='Abrir mi último deseo ♡';
+  const wish=document.createElement('p');wish.className='finale-wish';wish.hidden=true;wish.textContent='Rubi, gracias por ser parte de mis días y por todos los momentos que hemos ido guardando. Ojalá esta Navidad sea una más de tantas que podamos compartir. Quiero seguir eligiéndote en los días bonitos y también en los difíciles. Feliz Navidad, mi niña hermosa. Con muchísimo cariño, Zezé. ♡';
+  reveal.addEventListener('click',()=>{wish.hidden=false;reveal.textContent='Deseo abierto ✨';reveal.disabled=true;});finale.append(reveal,wish);extra.appendChild(finale);
   const party=document.createElement('div');party.className='party-decor';party.setAttribute('aria-hidden','true');
   ['💋','😘','💋','😘','💋','💋','❤️','💗'].forEach(k=>{const s=document.createElement('span');s.className='kiss';s.textContent=k;party.appendChild(s);});
   for(let i=0;i<4;i++){const f=document.createElement('span');f.className='firework';party.appendChild(f);}
@@ -547,7 +616,7 @@ function renderQuiz(){const q=quizQuestions[quizIndex];quizArea.innerHTML='';con
 function renderQuizResult(){quizArea.innerHTML='';const title=document.createElement('p');title.className='quiz-question';title.textContent='¡Terminaste! '+quizScore+' de '+quizQuestions.length+' respuestas correctas 💗';const note=document.createElement('p');note.textContent=quizScore===quizQuestions.length?'Tienes nuestra pequeña historia bien guardadita. Te ganaste un montón de besitos. ♡':'Lo importante no es la puntuación, sino todos los recuerdos que seguimos creando. ♡';const again=document.createElement('button');again.className='feature-main-button';again.textContent='Jugar otra vez';again.addEventListener('click',()=>{quizIndex=0;quizScore=0;renderQuiz();});quizArea.append(title,note,again);}
 document.getElementById('startQuiz').addEventListener('click',()=>{quizIndex=0;quizScore=0;quizArea.hidden=false;renderQuiz();quizArea.scrollIntoView({behavior:'smooth',block:'center'});});
 function addSecretEnvelope(day,host){const messages={2:"Hay algo que me gusta de nuestra historia: antes de hablar, sin saberlo, ya nos habíamos llamado la atención. Qué bonita coincidencia fue encontrarnos. ♡",9:"No sé si te lo dije suficiente, pero aquel abrazo me hizo sentir muy querida. Gracias por esos momentos que se quedan conmigo. 💗",16:"No siempre encuentro las palabras perfectas, pero sí tengo algo claro: me encanta compartir mi vida contigo y quiero seguir cuidando lo nuestro. 💌",23:"Todavía nos quedan muchísimas primeras veces, fotos espontáneas, paseos y tardes que algún día también serán recuerdos favoritos. ✨"};if(!messages[day])return;const wrap=document.createElement('div');wrap.className='secret-wrap';const btn=document.createElement('button');btn.type='button';btn.className='secret-envelope';btn.textContent='✉️ Sobre secreto';const msg=document.createElement('p');msg.className='secret-message';msg.hidden=true;msg.textContent=messages[day];btn.addEventListener('click',()=>{msg.hidden=!msg.hidden;btn.textContent=msg.hidden?'✉️ Sobre secreto':'💌 Sobre abierto';});wrap.append(btn,msg);host.appendChild(wrap);}
-function addGuillerma(host){const box=document.createElement('div');box.className='cat-play';const cat=document.createElement('span');cat.className='cat-emoji';cat.textContent='🐈‍⬛';cat.setAttribute('role','img');cat.setAttribute('aria-label','Guillerma');const line=document.createElement('p');line.className='cat-status';line.textContent='Guillerma está esperando sus mimitos.';const btn=document.createElement('button');btn.type='button';btn.className='cat-pet-button';btn.textContent='Acariciar a Guillerma 🐾';let pets=0;btn.addEventListener('click',()=>{pets++;cat.classList.remove('petted');void cat.offsetWidth;cat.classList.add('petted');line.textContent=pets===1?'¡Miau! Guillerma acepta tu primer mimo.':pets<5?'Purrr... llevas '+pets+' mimitos.':'¡Ronroneo máximo! Guillerma te ha nombrado su persona favorita. 💗';});box.append(cat,line,btn);host.appendChild(box);}
+function addGuillerma(host){const box=document.createElement('div');box.className='cat-play';const cat=document.createElement('span');cat.className='cat-emoji';cat.textContent='🐈‍⬛';cat.setAttribute('role','img');cat.setAttribute('aria-label','Guillerma');const line=document.createElement('p');line.className='cat-status';line.textContent='Guillerma está esperando sus mimitos.';const btn=document.createElement('button');btn.type='button';btn.className='cat-pet-button';btn.textContent='Acariciar a Guillerma 🐾';let pets=0;const reaction=document.createElement('div');reaction.className='cat-reaction';reaction.setAttribute('aria-hidden','true');btn.addEventListener('click',()=>{pets++;cat.classList.remove('petted');void cat.offsetWidth;cat.classList.add('petted');reaction.textContent=['🐾','💗🐾','✨💗🐾','💕🐾✨'][Math.min(pets-1,3)];line.textContent=pets===1?'¡Miau! Guillerma acepta tu primer mimo.':pets===2?'Se estira y pide otro poquito de atención.':pets<5?'Purrr... ya está muy consentida.':'¡Ronroneo máximo! Guillerma te ha nombrado su persona favorita. 💗';});box.append(cat,line,reaction,btn);host.appendChild(box);}
 
 surprises.forEach((item,index)=>{
  const day=index+1,unlocked=isUnlocked(day),button=document.createElement('button');
