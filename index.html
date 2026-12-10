@@ -156,6 +156,32 @@ main{padding:12px 16px 44px}
 .memory-photo{display:block;width:min(100%,390px);max-height:310px;object-fit:cover;border-radius:17px;margin:13px auto;border:5px solid #fff7e9;box-shadow:0 8px 24px #38142633}.photo-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px auto;max-width:440px}.photo-gallery img{width:100%;height:180px;object-fit:cover;border-radius:14px;border:4px solid #fff7e9;box-shadow:0 5px 16px #38142622}.modal-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px auto 2px}.modal-nav button{border:1px solid #d6b77d;border-radius:22px;padding:9px 16px;background:#f8e9df;color:#74253c;font:12px Arial,sans-serif;cursor:pointer;transition:transform .2s,background .2s}.modal-nav button:hover{transform:translateY(-2px);background:#f1d7d2}@media(max-width:430px){.photo-gallery img{height:130px}}
 
 .gift-interaction{position:relative;margin:18px auto 4px;padding:15px 14px;max-width:470px;border:1px solid #d8b9d5;border-radius:18px;background:linear-gradient(145deg,#fff9ff,#f8edf8);box-shadow:0 7px 20px #8d70b71a;overflow:hidden}.gift-action{border:1px solid #bd93c5;border-radius:30px;padding:11px 18px;background:linear-gradient(135deg,#cbb2e8,#f3bfd5);color:#594267;font:600 13px Arial,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}.gift-action:hover{transform:translateY(-2px);box-shadow:0 5px 14px #8d70b744}.gift-action:active{transform:scale(.97)}.gift-action:disabled{opacity:.78;cursor:default}.gift-reveal{margin:13px auto 0;padding:12px 14px;max-width:390px;border-radius:13px;background:#fff;color:#725c7e;font-size:14px;line-height:1.7;animation:revealIn .45s ease both}.gift-reveal[hidden]{display:none}.gift-interaction.is-open{border-color:#d8a8c7;background:linear-gradient(145deg,#fff8fc,#f3e8fa)}.interaction-sparkle{position:absolute;right:15px;top:10px;color:#c978a0;font-size:23px;animation:sparklePop .7s ease both;pointer-events:none}@keyframes revealIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes sparklePop{0%{opacity:0;transform:scale(.3) rotate(-30deg)}65%{opacity:1;transform:scale(1.3) rotate(12deg)}100%{opacity:.8;transform:scale(1)}}
+
+.countdown-panel,.feature-section{max-width:720px;margin:34px auto;padding:25px 20px;border:1px solid #d4b47c;border-radius:20px;background:linear-gradient(145deg,#ffffff13,#ffffff08);text-align:center;color:#fff0e6;box-shadow:0 10px 28px #21091433}
+.feature-kicker{font:600 10px Arial,sans-serif;letter-spacing:3px;color:#e6c48a}
+.countdown-panel h2,.feature-section h2{font-size:clamp(23px,5vw,31px);font-weight:400;color:#f2d8ac;margin:10px 0}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:500px;margin:18px auto}
+.countdown-grid div{padding:12px 5px;border:1px solid #d4b47c88;border-radius:13px;background:#fff1}
+.countdown-grid strong{display:block;font:600 clamp(25px,6vw,36px) Arial,sans-serif;color:#fff2d7;font-variant-numeric:tabular-nums}
+.countdown-grid span{display:block;margin-top:5px;font:10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#e7c9bd}
+#countdownNote,.feature-copy{font-size:13px;line-height:1.7;color:#f0d9d0}
+.album-frame{max-width:430px;margin:18px auto 12px;padding:12px 12px 16px;background:#fff8ef;border:1px solid #d7b77e;border-radius:13px;box-shadow:0 12px 28px #16071155}
+.album-frame img{display:block;width:100%;height:270px;object-fit:contain;background:#f4e7df;border-radius:7px}
+#albumCaption{padding-top:12px;color:#74344a;font-size:14px}
+.feature-controls{display:flex;align-items:center;justify-content:center;gap:16px;color:#f2d8ac;font:12px Arial,sans-serif}
+.feature-controls button,.feature-main-button,.quiz-option,.secret-envelope,.cat-pet-button{border:1px solid #d5b67e;border-radius:25px;padding:10px 15px;background:#f8e9df;color:#74253c;cursor:pointer;font:13px Arial,sans-serif;transition:transform .2s,box-shadow .2s}
+.feature-controls button:hover,.feature-main-button:hover,.quiz-option:hover,.secret-envelope:hover,.cat-pet-button:hover{transform:translateY(-2px);box-shadow:0 5px 15px #1d081f44}
+.quiz-area{max-width:480px;margin:18px auto 0;padding:18px;background:#fff8f0;border-radius:16px;color:#633246}
+.quiz-question{font-size:17px;line-height:1.6;margin:0 0 14px}
+.quiz-options{display:grid;gap:9px}.quiz-option{border-radius:12px;background:#faedf0;text-align:left}.quiz-option:disabled{opacity:.72;cursor:default}
+.quiz-feedback{margin:14px 0 0;font-size:14px;line-height:1.6;color:#7b2943}.quiz-next{margin-top:14px}
+.secret-wrap{margin:17px auto;padding:15px;border:1px dashed #d4b47c;border-radius:16px;background:#fff7ef}
+.secret-envelope{font-size:27px;border-radius:13px;padding:12px 25px;background:linear-gradient(145deg,#f4dfd3,#f7e9d6)}
+.secret-message{margin:12px auto 0;padding:12px;border-radius:12px;background:#fff;color:#74344a;font-size:14px;line-height:1.7;max-width:390px}
+.cat-play{margin:18px auto;padding:16px;border:1px solid #d7b77e;border-radius:17px;background:#fff8f0;color:#633246;max-width:420px}
+.cat-emoji{font-size:64px;display:block;transition:transform .25s;cursor:pointer}.cat-emoji.petted{transform:rotate(-12deg) scale(1.12)}
+.cat-pet-button{margin-top:8px}.cat-status{font-size:13px;min-height:22px;margin:9px 0 0}
+@media(max-width:430px){.countdown-grid{gap:5px}.countdown-grid div{padding:10px 2px}.album-frame img{height:220px}.feature-section,.countdown-panel{padding:20px 13px}}
 </style>
 </head>
 <body>
@@ -172,6 +198,30 @@ main{padding:12px 16px 44px}
  <section class="grid" id="calendar" aria-label="Calendario de Adviento para Rubi"></section>
  <p class="note">Las puertitas del 1 al 23 se abren desde las 7:00 a. m. El día 24 tiene una sorpresa especial: se desbloquea a las 12:00 a. m. del 25 de diciembre. ♡</p>
  <div class="love-note">Un recordatorio importante: no importa si el día fue largo o complicado, siempre voy a querer encontrar un ratito para ti.<br><strong>Con amor, Zezé ♡</strong></div>
+
+ <section class="countdown-panel" aria-live="polite">
+  <div class="feature-kicker">UNA CUENTA REGRESIVA ESPECIAL</div>
+  <h2>Hasta nuestro gran día ✨</h2>
+  <div class="countdown-grid">
+   <div><strong id="countDays">--</strong><span>días</span></div>
+   <div><strong id="countHours">--</strong><span>horas</span></div>
+   <div><strong id="countMinutes">--</strong><span>minutos</span></div>
+   <div><strong id="countSeconds">--</strong><span>segundos</span></div>
+  </div>
+  <p id="countdownNote">Cada segundo nos acerca a una sorpresa. ♡</p>
+ </section>
+ <section class="feature-section" id="ourAlbum">
+  <div class="feature-kicker">PEDACITOS DE NOSOTROS</div><h2>Un álbum para volver a mirar ♡</h2>
+  <p class="feature-copy">Pequeños recuerdos que merecen quedarse un ratito más.</p>
+  <div class="album-frame"><img id="albumPhoto" src="photos/pareja-1.jpg" alt="Recuerdo de Rubi y Zezé"><div id="albumCaption">Un pedacito de nuestra historia ♡</div></div>
+  <div class="feature-controls"><button type="button" id="albumPrev" aria-label="Fotografía anterior">← Anterior</button><span id="albumPosition">1 / 4</span><button type="button" id="albumNext" aria-label="Fotografía siguiente">Siguiente →</button></div>
+ </section>
+ <section class="feature-section quiz-section" id="ourQuiz">
+  <div class="feature-kicker">UN JUEGUITO PARA TI</div><h2>¿Cuánto recuerdas de nosotros? 💗</h2>
+  <p class="feature-copy">Responde estas preguntitas y descubre tu resultado.</p>
+  <button type="button" class="feature-main-button" id="startQuiz">Empezar el mini juego ♡</button>
+  <div id="quizArea" class="quiz-area" hidden></div>
+ </section>
 </main>
 <footer>hecho con muchísimo cariño para Rubi · diciembre ♡</footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -413,6 +463,8 @@ function showSurprise(day){
  if(item.timeline){const t=document.createElement('div');t.className='timeline';item.timeline.forEach(line=>{const row=document.createElement('div');row.textContent=line;t.appendChild(row);});extra.appendChild(t);}
  if(item.link)addLink(item.link,item.linkLabel||'Abrir canción ♫');
  addGiftInteraction(day,extra);
+ addSecretEnvelope(day,extra);
+ if(day===6||day===18)addGuillerma(extra);
  const nav=document.createElement('div');nav.className='modal-nav';if(day>1&&isUnlocked(day-1)){const prev=document.createElement('button');prev.textContent='← Día anterior';prev.addEventListener('click',()=>showSurprise(day-1));nav.appendChild(prev);}if(day<24&&isUnlocked(day+1)){const next=document.createElement('button');next.textContent='Siguiente día →';next.addEventListener('click',()=>showSurprise(day+1));nav.appendChild(next);}if(nav.children.length)extra.appendChild(nav);
  if(day===24){
   modal.classList.add('grand-finale');
@@ -425,6 +477,34 @@ function showSurprise(day){
  }
  modal.classList.add('show');
 }
+
+const albumItems=[
+ {src:"photos/pareja-1.jpg",caption:"Un pedacito de nuestra historia ♡"},
+ {src:"photos/pareja-2.jpg",caption:"Otro recuerdo que quiero guardar cerquita ✨"},
+ {src:"photos/amy.jpg",caption:"Amy, parte de nuestras tardes bonitas 🐶"},
+ {src:"photos/guillerma.jpg",caption:"La jefecita Guillerma supervisando todo 🐾"}
+];
+let albumIndex=0;
+function renderAlbum(){const item=albumItems[albumIndex];const img=document.getElementById('albumPhoto');img.src=item.src;img.alt=item.caption;document.getElementById('albumCaption').textContent=item.caption;document.getElementById('albumPosition').textContent=(albumIndex+1)+' / '+albumItems.length;}
+document.getElementById('albumPrev').addEventListener('click',()=>{albumIndex=(albumIndex-1+albumItems.length)%albumItems.length;renderAlbum();});
+document.getElementById('albumNext').addEventListener('click',()=>{albumIndex=(albumIndex+1)%albumItems.length;renderAlbum();});
+renderAlbum();
+function updateCountdown(){const nowTime=new Date();let target=new Date(nowTime.getFullYear(),11,25,0,0,0,0);if(nowTime>=target)target=new Date(nowTime.getFullYear()+1,11,25,0,0,0,0);const diff=Math.max(0,target-nowTime);const day=Math.floor(diff/86400000),hour=Math.floor(diff%86400000/3600000),minute=Math.floor(diff%3600000/60000),second=Math.floor(diff%60000/1000);document.getElementById('countDays').textContent=String(day).padStart(2,'0');document.getElementById('countHours').textContent=String(hour).padStart(2,'0');document.getElementById('countMinutes').textContent=String(minute).padStart(2,'0');document.getElementById('countSeconds').textContent=String(second).padStart(2,'0');document.getElementById('countdownNote').textContent=day===0&&hour===0&&minute===0&&second===0?'¡Llegó nuestro gran día! ♡':'Cada segundo nos acerca a una sorpresa. ♡';}
+updateCountdown();setInterval(updateCountdown,1000);
+const quizQuestions=[
+ {q:"¿Qué día empezamos a hablar?",opts:["11 de abril","30 de marzo","6 de julio"],answer:1,why:"¡Sí! El 30 de marzo fue cuando por fin empezamos a hablar. ♡"},
+ {q:"¿Dónde fue aquella primera salida que recuerdas con cariño?",opts:["En tu parque","En el cine","En la playa"],answer:0,why:"¡Exacto! Aquella tarde en el parque con Amy. 🌷"},
+ {q:"¿Qué gatita tiene su propia puertita en el calendario?",opts:["Luna","Guillerma","Michi"],answer:1,why:"¡La mismísima Guillerma, la jefecita de la casa! 🐾"},
+ {q:"¿Qué fecha celebramos cada mes?",opts:["El día 6","El día 30","El día 11"],answer:2,why:"¡Nuestro día 11! Una fecha que siempre quiero recordar. ❤️"}
+];
+let quizIndex=0,quizScore=0;
+const quizArea=document.getElementById('quizArea');
+function renderQuiz(){const q=quizQuestions[quizIndex];quizArea.innerHTML='';const progress=document.createElement('div');progress.className='feature-kicker';progress.textContent='PREGUNTA '+(quizIndex+1)+' DE '+quizQuestions.length;const question=document.createElement('p');question.className='quiz-question';question.textContent=q.q;const opts=document.createElement('div');opts.className='quiz-options';const feedback=document.createElement('p');feedback.className='quiz-feedback';feedback.hidden=true;q.opts.forEach((opt,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=opt;b.addEventListener('click',()=>{if(opts.dataset.answered)return;opts.dataset.answered='yes';const correct=i===q.answer;if(correct)quizScore++;feedback.hidden=false;feedback.textContent=correct?q.why:'Casi 💗 La respuesta es: '+q.opts[q.answer]+'. '+q.why;Array.from(opts.children).forEach(x=>x.disabled=true);const next=document.createElement('button');next.type='button';next.className='feature-main-button quiz-next';next.textContent=quizIndex===quizQuestions.length-1?'Ver mi resultado':'Siguiente pregunta';next.addEventListener('click',()=>{quizIndex++;if(quizIndex<quizQuestions.length)renderQuiz();else renderQuizResult();});quizArea.appendChild(next);});opts.appendChild(b);});quizArea.append(progress,question,opts,feedback);}
+function renderQuizResult(){quizArea.innerHTML='';const title=document.createElement('p');title.className='quiz-question';title.textContent='¡Terminaste! '+quizScore+' de '+quizQuestions.length+' respuestas correctas 💗';const note=document.createElement('p');note.textContent=quizScore===quizQuestions.length?'Tienes nuestra pequeña historia bien guardadita. Te ganaste un montón de besitos. ♡':'Lo importante no es la puntuación, sino todos los recuerdos que seguimos creando. ♡';const again=document.createElement('button');again.className='feature-main-button';again.textContent='Jugar otra vez';again.addEventListener('click',()=>{quizIndex=0;quizScore=0;renderQuiz();});quizArea.append(title,note,again);}
+document.getElementById('startQuiz').addEventListener('click',()=>{quizIndex=0;quizScore=0;quizArea.hidden=false;renderQuiz();quizArea.scrollIntoView({behavior:'smooth',block:'center'});});
+function addSecretEnvelope(day,host){const messages={2:"Hay algo que me gusta de nuestra historia: antes de hablar, sin saberlo, ya nos habíamos llamado la atención. Qué bonita coincidencia fue encontrarnos. ♡",9:"No sé si te lo dije suficiente, pero aquel abrazo me hizo sentir muy querida. Gracias por esos momentos que se quedan conmigo. 💗",16:"No siempre encuentro las palabras perfectas, pero sí tengo algo claro: me encanta compartir mi vida contigo y quiero seguir cuidando lo nuestro. 💌",23:"Todavía nos quedan muchísimas primeras veces, fotos espontáneas, paseos y tardes que algún día también serán recuerdos favoritos. ✨"};if(!messages[day])return;const wrap=document.createElement('div');wrap.className='secret-wrap';const btn=document.createElement('button');btn.type='button';btn.className='secret-envelope';btn.textContent='✉️ Sobre secreto';const msg=document.createElement('p');msg.className='secret-message';msg.hidden=true;msg.textContent=messages[day];btn.addEventListener('click',()=>{msg.hidden=!msg.hidden;btn.textContent=msg.hidden?'✉️ Sobre secreto':'💌 Sobre abierto';});wrap.append(btn,msg);host.appendChild(wrap);}
+function addGuillerma(host){const box=document.createElement('div');box.className='cat-play';const cat=document.createElement('span');cat.className='cat-emoji';cat.textContent='🐈‍⬛';cat.setAttribute('role','img');cat.setAttribute('aria-label','Guillerma');const line=document.createElement('p');line.className='cat-status';line.textContent='Guillerma está esperando sus mimitos.';const btn=document.createElement('button');btn.type='button';btn.className='cat-pet-button';btn.textContent='Acariciar a Guillerma 🐾';let pets=0;btn.addEventListener('click',()=>{pets++;cat.classList.remove('petted');void cat.offsetWidth;cat.classList.add('petted');line.textContent=pets===1?'¡Miau! Guillerma acepta tu primer mimo.':pets<5?'Purrr... llevas '+pets+' mimitos.':'¡Ronroneo máximo! Guillerma te ha nombrado su persona favorita. 💗';});box.append(cat,line,btn);host.appendChild(box);}
+
 surprises.forEach((item,index)=>{
  const day=index+1,unlocked=isUnlocked(day),button=document.createElement('button');
  button.className='door'+(unlocked?' opened':'')+(day===currentDay?' today':'');
