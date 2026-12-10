@@ -664,6 +664,8 @@ function showSurprise(day){
  const item=surprises[day-1];
  markDiscovered(day);
  modal.classList.remove('grand-finale','flower-welcome','paw-day','anniversary-day');
+ modal.classList.remove('paper-motion-1','paper-motion-2','paper-motion-3','paper-motion-4');
+ modal.classList.add('paper-motion-'+(((day-1)%4)+1));
  if(day===1)modal.classList.add('flower-welcome');
  if(day===6||day===18)modal.classList.add('paw-day');
  if(day===13)modal.classList.add('anniversary-day');
@@ -799,20 +801,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.rem
   btn.setAttribute('aria-expanded',String(!!open));
  });
 })();
-/* ETAPA 5: ENTRADAS DISTINTAS PARA CADA REGALO */
-(function(){
- const modal=document.getElementById('modal');
- if(!modal)return;
- const observer=new MutationObserver(()=>{
-  if(!modal.classList.contains('show'))return;
-  modal.classList.remove('paper-motion-1','paper-motion-2','paper-motion-3','paper-motion-4');
-  const dayText=document.getElementById('modalDay')?.textContent||'';
-  const match=dayText.match(/Día (\d+)/);
-  const day=match?Number(match[1]):1;
-  modal.classList.add('paper-motion-'+(((day-1)%4)+1));
- });
- observer.observe(modal,{attributes:true,attributeFilter:['class']});
-})();
+/* ETAPA 5: LAS ANIMACIONES SE ASIGNAN DIRECTAMENTE AL ABRIR CADA DIA */
 
 </script>
 </body>
