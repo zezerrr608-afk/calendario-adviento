@@ -344,7 +344,53 @@ html{scroll-behavior:smooth}
 @media(max-width:380px){.side-right.plush-interactive{width:104px;right:5px;bottom:5px}.side-right .plush-couple{max-height:78px}}
 @media(prefers-reduced-motion:reduce){.plush-interactive.mood-happy .plush-couple,.plush-interactive.mood-love .plush-couple,.plush-interactive.mood-surprise .plush-couple,.plush-interactive.mood-dance .plush-couple,.plush-interactive.mood-hug .plush-couple,.plush-interactive.mood-wink .plush-couple,.plush-interactive.mood-curious .plush-couple,.plush-float-heart{animation:none!important}}
 
-\n/* RESPUESTAS VISIBLES Y TOQUES FIABLES PARA LOS MONCHICHIS */\n.plush-interactive .plush-controls{position:relative;z-index:3;pointer-events:auto}.plush-interactive .plush-controls button{position:relative;z-index:4;pointer-events:auto;touch-action:manipulation;transition:transform .18s,background .18s,box-shadow .18s}.plush-interactive .plush-controls button.is-active{background:#f2c9d9;color:#64243c;transform:scale(1.08);box-shadow:0 0 0 2px #f7dfeb,0 5px 13px #17071155}.plush-interactive .plush-speech{z-index:2;overflow-wrap:anywhere}\n</style>
+\n/* RESPUESTAS VISIBLES Y TOQUES FIABLES PARA LOS MONCHICHIS */\n.plush-interactive .plush-controls{position:relative;z-index:3;pointer-events:auto}.plush-interactive .plush-controls button{position:relative;z-index:4;pointer-events:auto;touch-action:manipulation;transition:transform .18s,background .18s,box-shadow .18s}.plush-interactive .plush-controls button.is-active{background:#f2c9d9;color:#64243c;transform:scale(1.08);box-shadow:0 0 0 2px #f7dfeb,0 5px 13px #17071155}.plush-interactive .plush-speech{z-index:2;overflow-wrap:anywhere}\n
+/* FIX DEFINITIVO: PANEL DE MONCHICHIS SIEMPRE POR ENCIMA Y BOTONES TACTILES */
+#rubi-side-right.plush-interactive{
+ position:fixed!important;
+ z-index:9999!important;
+ pointer-events:auto!important;
+ isolation:isolate!important;
+ filter:none!important;
+}
+#rubi-side-right .plush-controls{
+ position:relative!important;
+ z-index:10002!important;
+ display:flex!important;
+ flex-wrap:wrap!important;
+ justify-content:center!important;
+ gap:6px!important;
+ pointer-events:auto!important;
+}
+#rubi-side-right .plush-controls button{
+ position:relative!important;
+ z-index:10003!important;
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-width:48px!important;
+ min-height:42px!important;
+ padding:9px 10px!important;
+ font-size:11px!important;
+ line-height:1.2!important;
+ pointer-events:auto!important;
+ touch-action: manipulation!important;
+ cursor:pointer!important;
+ -webkit-tap-highlight-color: rgba(255,220,235,.45);
+}
+#rubi-side-right .plush-couple{pointer-events:none!important}
+#rubi-side-right .plush-speech{position:relative!important;z-index:10001!important;pointer-events:none!important}
+@media(min-width:1121px){
+ #rubi-side-right.plush-interactive{right:max(12px,calc(50% - 545px))!important;bottom:24px!important;width:190px!important;min-height:0!important;padding:9px!important;border:1px solid #d8b77e!important;border-radius:18px!important;background:linear-gradient(155deg,#5a1d34f2,#32101ff5)!important;box-shadow:0 8px 25px #12040dbb!important}
+ #rubi-side-right .plush-couple{width:100%!important;max-height:112px!important}
+}
+@media(max-width:1120px){
+ #rubi-side-right.plush-interactive{right:10px!important;bottom:10px!important;width:180px!important;max-width:calc(100vw - 20px)!important;padding:9px!important}
+ #rubi-side-right .plush-couple{width:100%!important;max-height:100px!important}
+ #rubi-side-right .plush-controls button{min-height:40px!important;font-size:11px!important}
+}
+
+</style>
 </head>
 <body>
 <!-- Decoración lateral: pequeño mundo navideño de Rubi y Zezé -->
