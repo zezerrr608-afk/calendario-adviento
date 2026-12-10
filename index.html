@@ -153,6 +153,7 @@ main{padding:12px 16px 44px}
 @media(max-width:650px){header{padding:24px 12px 12px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.door{min-height:124px}.door:nth-child(5n+1){min-height:142px}.door:nth-child(7n+2){min-height:112px}.door:nth-child(24){grid-column:span 2;min-height:250px}}
 @media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.door:nth-child(24){grid-column:span 2;min-height:235px}}
 
+.memory-photo{display:block;width:min(100%,390px);max-height:310px;object-fit:cover;border-radius:17px;margin:13px auto;border:5px solid #fff7e9;box-shadow:0 8px 24px #38142633}.photo-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px auto;max-width:440px}.photo-gallery img{width:100%;height:180px;object-fit:cover;border-radius:14px;border:4px solid #fff7e9;box-shadow:0 5px 16px #38142622}.modal-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px auto 2px}.modal-nav button{border:1px solid #d6b77d;border-radius:22px;padding:9px 16px;background:#f8e9df;color:#74253c;font:12px Arial,sans-serif;cursor:pointer;transition:transform .2s,background .2s}.modal-nav button:hover{transform:translateY(-2px);background:#f1d7d2}@media(max-width:430px){.photo-gallery img{height:130px}}
 </style>
 </head>
 <body>
@@ -202,7 +203,10 @@ const surprises = [
    "30 de marzo: por fin empezamos a hablar.",
    "Después: descubrimos que el interés era de los dos."
   ],
-  "detail": "Nuestra pequeña línea del tiempo."
+  "detail": "Nuestra pequeña línea del tiempo.",
+  "photos": [
+   "photos/pareja-1.jpg"
+  ]
  },
  {
   "title": "Un vale por un abrazo enorme",
@@ -231,7 +235,10 @@ const surprises = [
   "title": "Guillerma, la pequeña cumpleañera",
   "text": "Hoy la protagonista también es Guillerma. La gatita merece su propia puertita, porque ya sabemos que en esta historia hay una jefecita de cuatro patas que se roba la atención cuando quiere. Que nunca le falten sus siestas, sus rincones favoritos y los mimos que se merece. Feliz día a nuestra pequeña supervisora. 🐈‍⬛♡",
   "sticker": "🐈‍⬛ 🐾 🎀",
-  "detail": "Ficha especial de Guillerma: supervisora oficial de siestas, travesuras y cariño."
+  "detail": "Ficha especial de Guillerma: supervisora oficial de siestas, travesuras y cariño.",
+  "photos": [
+   "photos/guillerma.jpg"
+  ]
  },
  {
   "title": "Qué bonito coincidir contigo",
@@ -250,7 +257,10 @@ const surprises = [
   "title": "Ese abrazo que no quería terminar",
   "text": "Hay un recuerdo que guardo con muchísimo cariño: cuando estábamos en tu cama, me abrazaste fuerte, me diste besitos y me hiciste sentir muy querido. Me puse sentimental de felicidad y, cuando te diste cuenta, en vez de soltarme me abrazaste todavía más. Quizá para ti fue un momento pequeñito, pero para mí significó muchísimo. Gracias por cuidarme así y por hacer que hasta un día normal se convierta en un recuerdo que quiero guardar. Si pudiera volver a ese ratito, me quedaría un poquito más. Te quiero, mi Rubi. ♡",
   "sticker": "🧸 💗 🫂",
-  "detail": "Una carta para ese abrazo que todavía recuerdo con una sonrisa."
+  "detail": "Una carta para ese abrazo que todavía recuerdo con una sonrisa.",
+  "photos": [
+   "photos/pareja-1.jpg"
+  ]
  },
  {
   "title": "Una salida pendiente",
@@ -275,7 +285,10 @@ const surprises = [
   "title": "Nuestro 11 de cada mes",
   "text": "El día 11 siempre va a tener un lugar especial para mí. Es nuestra fecha, nuestro pequeño recordatorio mensual de que seguimos sumando momentos. Ya van ocho meses de historias, risas, abrazos y cosas que solo nosotros entendemos. No necesito que cada mes sea perfecto; me basta con seguir construyendo algo bonito contigo, cuidándonos y eligiéndonos también en los días normales. Feliz nuestro día, mi amor. ♡",
   "sticker": "❤️ 11 ❤️ 🌹",
-  "detail": "Calendario especial: el 11 marcado en rojo, porque es nuestro."
+  "detail": "Calendario especial: el 11 marcado en rojo, porque es nuestro.",
+  "photos": [
+   "photos/pareja-2.jpg"
+  ]
  },
  {
   "title": "Hagamos algo bonito",
@@ -299,13 +312,19 @@ const surprises = [
   "title": "No te vayas todavía",
   "text": "Me acuerdo de cuando ya tenía que irme a marinera porque iba tarde y tú me abrazaste fuerte y me pediste que no me fuera. Fue un gesto tan sencillo y, a la vez, tan especial para mí. Me hizo sentir que querías tenerme cerquita un ratito más. A veces son esos momentos espontáneos los que más se quedan en la memoria. Yo también habría querido quedarme un poquito más contigo. ♡",
   "sticker": "🫂 💗 🩰",
-  "detail": "Un recuerdo de ese abrazo antes de ir a marinera."
+  "detail": "Un recuerdo de ese abrazo antes de ir a marinera.",
+  "photos": [
+   "photos/pareja-1.jpg"
+  ]
  },
  {
   "title": "Informe oficial de Guillerma",
   "text": "COMUNICADO IMPORTANTE: Guillerma ha supervisado este calendario y confirma que Rubi merece muchos mimos. Su evaluación incluye: dormir en lugares inesperados, aparecer cuando nadie la llama, mirar a todos con autoridad y exigir atención cuando le apetece. Veredicto final: aprobada como jefecita de la casa y guardiana de los cariñitos. 🐾",
   "sticker": "🐈‍⬛ 🐾 📋",
-  "detail": "SELLO: APROBADO POR LA INSPECTORA GUILLERMA."
+  "detail": "SELLO: APROBADO POR LA INSPECTORA GUILLERMA.",
+  "photos": [
+   "photos/guillerma.jpg"
+  ]
  },
  {
   "title": "Una cita sorpresa",
@@ -335,14 +354,21 @@ const surprises = [
   "title": "Tres recuerdos, una historia",
   "text": "Si tuviera que elegir tres recuerdos para nuestro pequeño álbum, pondría uno que nos haga reír, uno de esos abrazos que quisiera repetir y una foto en la que se note lo felices que estábamos. Cada fotografía guarda algo distinto, pero todas tienen algo en común: son pedacitos de una historia que me encanta seguir escribiendo contigo. Hoy te dejo este álbum imaginario para que elijamos más recuerdos y lo llenemos juntos. ♡",
   "sticker": "📸 🖼️ 💗 ✨",
-  "detail": "Álbum de tres momentos: uno divertido, uno tierno y uno para repetir."
+  "detail": "Álbum de tres momentos: uno divertido, uno tierno y uno para repetir.",
+  "photos": [
+   "photos/pareja-1.jpg",
+   "photos/pareja-2.jpg"
+  ]
  },
  {
   "title": "El gran día",
   "text": "Mi Rubi, llegamos a la última puertita. Quería terminar este calendario diciéndote gracias. Gracias por aquella primera conversación del 30 de marzo, por cada abrazo, cada beso, cada canción compartida y cada tontería que terminó convirtiéndose en una broma nuestra. Me gusta nuestra historia incluso con sus días normales, porque son esos días los que también hacen que todo sea real.\n\nOjalá esta Navidad te encuentre rodeada de cariño y con muchas razones para sonreír. Yo quiero seguir sumando paseos, fotos, canciones, cumpleaños de Guillerma, carreras de Amy y un montón de recuerdos que todavía no existen.\n\nY tengo una invitación pendiente para ti: quiero que tengamos una salida especial, solo para nosotros, para celebrar todo lo bonito que hemos vivido y todo lo que todavía nos queda por vivir.\n\nFeliz Navidad, mi amorcito. Te quiero muchísimo. Gracias por ser tú.\n\nCon todo mi cariño,\nZezé ♡",
   "sticker": "🎄 🎁 💋 ✨ ❤️",
   "detail": "Sorpresa final: una invitación para compartir una salida especial juntos.",
-  "grand": true
+  "grand": true,
+  "photos": [
+   "photos/pareja-2.jpg"
+  ]
  }
 ];
 const calendar=document.getElementById('calendar');
@@ -373,8 +399,10 @@ function showSurprise(day){
  extra.innerHTML='';
  const art=document.createElement('div');art.className='surprise-art';art.textContent=item.sticker||'♡';extra.appendChild(art);
  if(item.detail){const d=document.createElement('div');d.className='surprise-detail';d.textContent=item.detail;extra.appendChild(d);}
+ if(item.photos&&item.photos.length){const gallery=document.createElement('div');gallery.className=item.photos.length>1?'photo-gallery':'';item.photos.forEach(src=>{const img=document.createElement('img');img.className='memory-photo';img.src=src;img.alt='Fotografía de un recuerdo de Rubi y Zezé';img.loading='lazy';gallery.appendChild(img);});extra.appendChild(gallery);}
  if(item.timeline){const t=document.createElement('div');t.className='timeline';item.timeline.forEach(line=>{const row=document.createElement('div');row.textContent=line;t.appendChild(row);});extra.appendChild(t);}
  if(item.link)addLink(item.link,item.linkLabel||'Abrir canción ♫');
+ const nav=document.createElement('div');nav.className='modal-nav';if(day>1&&isUnlocked(day-1)){const prev=document.createElement('button');prev.textContent='← Día anterior';prev.addEventListener('click',()=>showSurprise(day-1));nav.appendChild(prev);}if(day<24&&isUnlocked(day+1)){const next=document.createElement('button');next.textContent='Siguiente día →';next.addEventListener('click',()=>showSurprise(day+1));nav.appendChild(next);}if(nav.children.length)extra.appendChild(nav);
  if(day===24){
   modal.classList.add('grand-finale');
   const party=document.createElement('div');party.className='party-decor';party.setAttribute('aria-hidden','true');
