@@ -124,6 +124,35 @@ footer{color:#e2c3bb}
 #modalExtra iframe{display:block;width:100%;height:190px;border:0;border-radius:13px;margin:12px 0;background:#1b1017}
 @media(max-width:500px){#modalExtra iframe{height:180px}}
 
+
+/* REDISEÑO FINAL: CUADRÍCULA ORIGINAL DE 24 REGALOS */
+header{padding:30px 16px 16px}
+header h1{margin:10px 0 4px}
+header .subtitle{font-size:clamp(25px,5vw,42px);line-height:1.1}
+header .signature{margin-top:6px}
+header .counter{margin-top:11px}
+main{padding:12px 16px 44px}
+.intro{margin:0 auto 12px;line-height:1.55;font-size:15px}
+.ribbon{margin:6px auto 14px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;grid-auto-flow:dense;align-items:stretch}
+.door{min-height:142px}
+.door:nth-child(5n+1){min-height:165px}
+.door:nth-child(7n+2){min-height:122px}
+.door:nth-child(1),.door:nth-child(8),.door:nth-child(15),.door:nth-child(20){grid-column:span 1}
+.door:nth-child(24){grid-column:span 2;grid-row:span 2;min-height:294px}
+.door .num{font-size:29px}
+.door .label{font-size:9px}
+.surprise-art{font-size:48px;line-height:1.15;margin:6px auto 12px;filter:drop-shadow(0 4px 5px #6a304022);animation:artPop .45s ease-out both}
+.surprise-detail{background:linear-gradient(135deg,#fff5e8,#f9e7e8);border:1px dashed #d7b77e;border-radius:15px;padding:13px 15px;margin:12px auto;color:#71364a;font:13px/1.6 Arial,sans-serif;max-width:440px}
+.timeline{display:grid;gap:8px;text-align:left;margin:12px auto;max-width:440px}
+.timeline div{padding:10px 12px;border-left:3px solid #c69c69;background:#fff4e9;border-radius:0 12px 12px 0;color:#71364a;font:13px/1.5 Arial,sans-serif}
+.modal .paper{max-height:92vh}
+#modalText{white-space:pre-line}
+.modal .small{padding-top:9px}
+@keyframes artPop{from{opacity:0;transform:scale(.7) rotate(-7deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@media(max-width:650px){header{padding:24px 12px 12px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.door{min-height:124px}.door:nth-child(5n+1){min-height:142px}.door:nth-child(7n+2){min-height:112px}.door:nth-child(24){grid-column:span 2;min-height:250px}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.door:nth-child(24){grid-column:span 2;min-height:235px}}
+
 </style>
 </head>
 <body>
@@ -158,30 +187,159 @@ footer{color:#e2c3bb}
 // Puedes añadir un audio tuyo en audio: "https://..." (por ejemplo, un enlace compartido).
 // Los enlaces de canciones abren una búsqueda para encontrar la versión que escuchan.
 const surprises = [
- {title:"Una bienvenida llena de flores",text:"Mi Rubi, mi amorcito: quería que la primera puertita te recordara cuánto me alegra tenerte en mi vida. Ojalá diciembre te trate bonito. Preparé esta bienvenida rodeada de amapolas y lirios azul celeste, porque quería que desde el primer día sintieras todo el cariño con el que hice este calendario. ♡",sticker:"❀  🌼  ❀"},
- {title:"Aquel 30 de marzo",text:"¿Te acuerdas de aquel 30 de marzo? Yo quería hablarte desde hacía tiempo y cuando por fin se dio la oportunidad, fue demasiado bonito. Después me contaste que tú ya me habías visto por Instagram cuando estabas mirando quiénes serían tus nuevos compañeros… y que, de alguna manera, ya te habías ilusionado conmigo. Me encanta pensar que los dos nos encontramos mucho antes de empezar a hablar. ♡",sticker:"✧"},
- {title:"Un vale por abrazo apretadito",text:"Este vale se canjea por uno de esos abrazos tuyos que hacen que el mundo se quede quietito un momento. Sin apuro, sin mirar la hora. Solo nosotros dos. ♡",sticker:"ʕ•ᴥ•ʔ"},
- {title:"La tarde de Amy",text:"Todavía guardo esa primera salida juntos a tu parque: sentados en los bancos, agarraditos de la mano, dándonos besitos y viendo a Amy correr por todos lados. Fue una tarde preciosa. Si pudiera guardar una tarde en un frasquito, sería esa. ♡",sticker:"🌷",image:"",photoPlaceholder:"Aquí irá la fotografía de nuestro primer paseo. Zezé la enviará más adelante ♡"},
- {title:"Una canción: Demorado/3:30",text:"Esta canción queda apartada para ti. Dale al reproductor y escúchala mientras lees esto. Quería que también pudieras tener nuestra canción sonando dentro de esta puertita. ♡",link:"https://open.spotify.com/album/0pR8w0Mw5UTOZjWD8YuFr1",linkLabel:"Abrir Demorado/3:30 en Spotify ♫",youtubeEmbed:"https://www.youtube-nocookie.com/embed/y3XXLISiJbI",sticker:"♫"},
- {title:"Guillerma, la cumpleañera",text:"Hoy esta puertita también es para Guillerma, nuestra gatita de patitas misteriosas. Que nunca le falten sus siestas, sus mimos y sus momentos de protagonista. ¡Un saludo especial para la pequeña Guillerma! 🐈‍⬛♡",sticker:"🐾",pawDecor:true},
- {title:"Un cuadrito para tu pared",text:"Vale por una mini cita artística: elegimos una frase bonita, la decoramos con lila y rosa y hacemos un cuadrito para ti. Mi propuesta para escribir: «Qué bonito coincidir contigo».",sticker:"♡"},
- {title:"Órbita",text:"Hoy toca una canción para nuestro pequeño universo. Porque a veces siento que tenemos nuestro propio mundo, lleno de bromas, apodos y momentos que solo nosotros entendemos.",link:"https://open.spotify.com/search/Los%20Cafres%20Orbita",linkLabel:"Buscar Órbita — Los Cafres ♫",sticker:"☾"},
- {title:"El abrazo que no quería terminar",text:"Hay un recuerdo que guardo con muchísimo cariño: cuando estábamos en tu camita, me abrazaste fuerte, me consentiste y me diste besitos. Me puse sentimental de felicidad y, cuando lloré, me abrazaste todavía más fuerte. Gracias por hacerme sentir tan querido. Nunca voy a olvidar ese momento, amor. ♡",sticker:"ʕっ•ᴥ•ʔっ",letterPlaceholder:"Aquí irá la carta que Zezé escribirá para este recuerdo.",photoPlaceholder:"Aquí reservamos un espacio para la fotografía alternativa que Zezé enviará más adelante ♡"},
- {title:"Vale por una salida al parque",text:"Plan oficial: una tarde en el parque, caminar sin apuro, sentarnos juntitos, conversar y mirar a Amy jugar si se puede. Tú eliges el día; yo llevo las ganas de estar contigo. ♡",sticker:"🌸"},
- {title:"Cariño",text:"Esta canción tiene un lugarcito especial en este calendario. Te la dedico con todo mi cariño, mi Rubi. Gracias por ser parte de mis días.",link:"https://open.spotify.com/search/The%20Marias%20Carino",linkLabel:"Buscar Cariño — The Marías ♫",sticker:"♫"},
- {title:"Eres six de mi seven",text:"Eres six de mi seven. JAJAJA, tenía que estar nuestro propio guiño al meme del 67 en este calendario. ♡",sticker:"67 ✦"},
- {title:"Cada día 11 es nuestro",text:"Cada 11 de mes tiene un significado especial para nosotros. Por eso hoy el calendario también se viste de rojo: para marcar nuestra fecha y recordar que ese numerito guarda un pedacito de nuestra historia. Feliz nuestro día, mi amor. ♡",sticker:"♥ 11 ♥"},
- {title:"Vale por una tarde creativa",text:"Hoy podemos dibujar, pintar o decorar algo juntos. Puede ser un cuadrito con «te amo», una nube con estrellitas o dos ositos tomados de la mano. No importa si queda chuequito: lo importante es hacerlo juntos.",sticker:"🎨"},
- {title:"Nuestro diccionario secreto",text:"Pan con queso, te con pan con queso, quesito, pan jamón y queso, chamor, chamoy, kuka, kaka, tonota, tonoto… Si alguien leyera nuestros mensajes sin contexto, no entendería nada. Y eso me encanta. Tenemos un idioma que es muy nuestro. ♡",sticker:"🧀"},
- {title:"Una carta de Zezé",text:"Esta puertita tendrá una carta escrita por mí, con mis propias palabras y todo lo que quiero decirte. La dejamos reservada hasta que Zezé nos entregue su texto. ♡",letterPlaceholder:"Espacio reservado para la carta personal de Zezé. La añadiremos tal como la escriba.",sticker:"✉️"},
- {title:"La vez que me pediste que no me fuera",text:"Me acuerdo de cuando estaba por irme a mi marinera porque ya iba tarde y tú me agarraste fuerte, me abrazaste y me dijiste que no me fuera. Fue un gesto tan tierno que me hizo sentir querido de verdad. Ese recuerdo se quedó conmigo, mi amor. ♡",sticker:"♡"},
- {title:"Guillerma y su día especial",text:"Un saludito para Guillerma, que llegó a tu vida el 6 de julio, justo en tu cumpleaños. Me gusta que tus recuerdos también tengan patitas y bigotitos. Hoy la sorpresa es una tarde de fotos y mimos para tu gatito. 🐾",sticker:"🐱"},
- {title:"Vale por una cita sorpresa",text:"Yo organizo una salida sencilla y bonita: puede ser un paseo, un postrecito, una visita a un lugar lindo o sentarnos a conversar. Tú solo tienes que venir con tu sonrisa. ♡",sticker:"🎀"},
- {title:"Una frase para guardar",text:"«De todas las casualidades bonitas, tú eres mi favorita». Quiero que tengas esta frase en un cuadrito, una notita o donde puedas verla cuando quieras.",sticker:"✧"},
- {title:"Un día de ositos",text:"Misión kawaii: elegir nuestro osito favorito, dibujarlo o buscar un sticker bonito y ponerle una frase. Puede ser un osito abrazando un corazón con este mensaje: «aquí siempre tienes un abrazo».",sticker:"ʕ•ᴥ•ʔ"},
- {title:"Una promesa pequeñita",text:"No te prometo que todos los días serán perfectos. Sí quiero prometerte que voy a seguir cuidando nuestros momentos, escuchándote, riéndome contigo y buscando maneras bonitas de demostrarte lo mucho que te quiero. ♡",sticker:"♡"},
- {title:"Nuestro álbum secreto",text:"Hoy toca elegir tres recuerdos favoritos: uno que nos haga reír, uno que nos dé ternura y uno que queramos repetir. Podemos hacer nuestro propio mini álbum con esas fotos. Te quiero, mi quesito.",image:"",sticker:"📸"},
- {title:"Feliz Navidad, mi Rubi",text:"Mi amor, llegamos a la última puertita. Empezamos con una oportunidad para hablar aquel 30 de marzo y terminamos este calendario recordando todo lo bonito que hemos vivido desde entonces. Gracias por aquella primera conversación, por tu forma de abrazarme, por las tardes en el parque, por Amy, por nuestras canciones y por todos nuestros apodos absurdos. Feliz Navidad, amorcito. Ojalá nos queden muchísimas páginas y calendarios por compartir. Te quiero mucho. — Zezé ♡",sticker:"🎄♡",image:""}
+ {
+  "title": "Una bienvenida para ti",
+  "text": "Mi Rubi, quería empezar diciembre regalándote algo que te recuerde cuánto te quiero. Cada puertita guarda un pedacito de nosotros: una fecha, una canción, una broma o un recuerdo que me gusta volver a vivir contigo. No hice esto para que fuera perfecto, sino para que al abrirlo sintieras que pensé en ti en cada detalle. Ojalá te saque una sonrisa, mi amorcito. Bienvenida a nuestro diciembre. ♡",
+  "sticker": "💌 ✨ 🌷",
+  "detail": "Una carta de bienvenida hecha con cariño, entre amapolas, lirios celestes y estrellitas."
+ },
+ {
+  "title": "El comienzo de todo: 30 de marzo",
+  "text": "A veces vuelvo a pensar en cómo empezó todo y me parece muy bonito que una conversación terminara significando tanto. Yo ya quería hablarte y cuando por fin se dio aquel 30 de marzo, me quedé con una sensación demasiado linda. Después me contaste que tú también me habías visto antes, cuando revisabas quiénes serían tus nuevos compañeros, y que hasta habías entrado a mi Instagram. Me encanta saber que, sin ponernos de acuerdo, ya nos estábamos encontrando. Si pudiera volver a ese día, lo viviría otra vez, porque fue el comienzo de algo que hoy quiero muchísimo. ♡",
+  "sticker": "📅 💗 ✨",
+  "timeline": [
+   "Antes: nos vimos de lejos y nos dio curiosidad conocernos.",
+   "30 de marzo: por fin empezamos a hablar.",
+   "Después: descubrimos que el interés era de los dos."
+  ],
+  "detail": "Nuestra pequeña línea del tiempo."
+ },
+ {
+  "title": "Un vale por un abrazo enorme",
+  "text": "Este vale se puede canjear cualquier día, a cualquier hora y sin fecha de vencimiento. Incluye un abrazo largo, de esos en los que no hay que decir nada, más un besito en la frente y otro donde tú quieras. Si alguna vez tienes un día pesado, enséñame este cupón y te debo uno de los buenos. ♡",
+  "sticker": "🧸 🎟️ 💞",
+  "detail": "CUPÓN OFICIAL · Válido por un abrazo apretadito de Zezé. Canje ilimitado."
+ },
+ {
+  "title": "Nuestro primer paseo",
+  "text": "Todavía guardo con muchísimo cariño aquella primera salida a tu parque. Estábamos sentados en las bancas, agarraditos de la mano y dándonos besitos, mientras Amy corría por ahí como si el parque fuera suyo. Puede parecer un plan sencillo, pero para mí fue una tarde de esas que se quedan guardadas sin hacer esfuerzo. Me gustaría repetirla muchas veces: tú, yo, Amy dando vueltas y esa tranquilidad de estar juntos. ♡",
+  "sticker": "🌳 🐶 🌷 💗",
+  "detail": "Un recuerdo de nuestro paseo, con un rinconcito especial para Amy."
+ },
+ {
+  "title": "Una canción para nosotros",
+  "text": "Hay canciones que se quedan pegadas a un momento y esta quería dejarla aquí para ti. Cuando la escuches, acuérdate de nosotros y de este calendario que fui armando poquito a poquito. Ojalá algún día podamos escucharla juntos y cantarla aunque nos equivoquemos en la letra. ♡",
+  "sticker": "🎧 🎶 💗",
+  "link": "https://open.spotify.com/search/DPOS%20Demorado%203%2F30",
+  "linkLabel": "Buscar «Demorado 3/30» — DPOS en Spotify"
+ },
+ {
+  "title": "Guillerma, la pequeña cumpleañera",
+  "text": "Hoy la protagonista también es Guillerma. La gatita merece su propia puertita, porque ya sabemos que en esta historia hay una jefecita de cuatro patas que se roba la atención cuando quiere. Que nunca le falten sus siestas, sus rincones favoritos y los mimos que se merece. Feliz día a nuestra pequeña supervisora. 🐈‍⬛♡",
+  "sticker": "🐈‍⬛ 🐾 🎀",
+  "detail": "Ficha especial de Guillerma: supervisora oficial de siestas, travesuras y cariño."
+ },
+ {
+  "title": "Qué bonito coincidir contigo",
+  "text": "Entre tantas personas, tantos días y tantas casualidades, qué suerte que termináramos coincidiendo. Me gusta pensar que no necesito un plan enorme para pasarla bonito contigo: a veces basta con hablar un ratito, caminar juntos o reírnos de cualquier tontería. Gracias por ser esa coincidencia que se volvió tan importante para mí. ♡",
+  "sticker": "🌟 🧸 💌",
+  "detail": "Una frase para guardar en una notita o recrear juntos en un cuadrito."
+ },
+ {
+  "title": "Órbita",
+  "text": "Hoy toca una canción para nuestro pequeño universo. Me gusta imaginar que tenemos una órbita propia, hecha de nuestras conversaciones, canciones, bromas y recuerdos. Aunque cada uno tenga sus días y sus cosas, siempre hay algo que me hace volver a ti. Esta va dedicada a mi niña hermosa. ♡",
+  "sticker": "🪐 🎧 ✨",
+  "link": "https://open.spotify.com/search/Los%20Cafres%20Orbita",
+  "linkLabel": "Buscar «Órbita» — Los Cafres"
+ },
+ {
+  "title": "Ese abrazo que no quería terminar",
+  "text": "Hay un recuerdo que guardo con muchísimo cariño: cuando estábamos en tu cama, me abrazaste fuerte, me diste besitos y me hiciste sentir muy querido. Me puse sentimental de felicidad y, cuando te diste cuenta, en vez de soltarme me abrazaste todavía más. Quizá para ti fue un momento pequeñito, pero para mí significó muchísimo. Gracias por cuidarme así y por hacer que hasta un día normal se convierta en un recuerdo que quiero guardar. Si pudiera volver a ese ratito, me quedaría un poquito más. Te quiero, mi Rubi. ♡",
+  "sticker": "🧸 💗 🫂",
+  "detail": "Una carta para ese abrazo que todavía recuerdo con una sonrisa."
+ },
+ {
+  "title": "Una salida pendiente",
+  "text": "Tenemos una cita pendiente y queda oficialmente anotada: volver al parque, caminar sin apuro, conversar de cualquier cosa, tomarnos algunas fotos y pasar un rato juntos. No hace falta que sea un día especial ni que todo salga perfecto. Con que estemos los dos y tengamos tiempo para nosotros, ya será un plan bonito. Tú eliges cuándo; yo pongo las ganas. ♡",
+  "sticker": "🎟️ 🌳 📸",
+  "detail": "INVITACIÓN ABIERTA · Una tarde en el parque, para dos."
+ },
+ {
+  "title": "Cariño",
+  "text": "Esta canción también tenía que tener su espacio. Te la dedico porque hay días en los que una canción dice por uno lo que cuesta explicar con palabras. Cuando la escuches, piensa en mí un ratito, así como yo voy a pensar en ti cuando suene. ♡",
+  "sticker": "🎶 💗 🎧",
+  "link": "https://open.spotify.com/search/The%20Mar%C3%ADas%20Cari%C3%B1o",
+  "linkLabel": "Buscar «Cariño» — The Marías"
+ },
+ {
+  "title": "Eres six de mi seven",
+  "text": "Eres six de mi seven. JAJAJA. No podía faltar nuestro guiño al meme del 67. Tal vez nadie más entienda por qué nos da risa, pero justamente por eso me gusta: es una de esas tonterías que ya forman parte de nuestro idioma. Nunca cambies esas bromitas que hacen que cualquier conversación se vuelva más divertida. ♡",
+  "sticker": "6️⃣ 7️⃣ 😂 💗",
+  "detail": "Una pequeña dosis de nuestro humor inexplicable."
+ },
+ {
+  "title": "Nuestro 11 de cada mes",
+  "text": "El día 11 siempre va a tener un lugar especial para mí. Es nuestra fecha, nuestro pequeño recordatorio mensual de que seguimos sumando momentos. Ya van ocho meses de historias, risas, abrazos y cosas que solo nosotros entendemos. No necesito que cada mes sea perfecto; me basta con seguir construyendo algo bonito contigo, cuidándonos y eligiéndonos también en los días normales. Feliz nuestro día, mi amor. ♡",
+  "sticker": "❤️ 11 ❤️ 🌹",
+  "detail": "Calendario especial: el 11 marcado en rojo, porque es nuestro."
+ },
+ {
+  "title": "Hagamos algo bonito",
+  "text": "Te propongo una cita creativa: podemos pintar, dibujar o decorar una tarjetita juntos. Puede quedar preciosa o salir toda chuequita, no importa JAJAJA. La idea es hacer algo con nuestras manos y guardar el resultado como recuerdo. Yo voto por un dibujito de dos ositos compartiendo un corazón. ♡",
+  "sticker": "🎨 🖌️ 🧸",
+  "detail": "Vale por una tarde de arte, colores y muchas risas."
+ },
+ {
+  "title": "Nuestro idioma secreto",
+  "text": "Tenemos palabras que, si alguien más las lee, probablemente no entienda absolutamente nada: amolcito, amorito, amore, kuka, kaka, chamor, chamoy, mi quesito, pan con queso, té con pan con queso, pan jamón y queso, mvd… y seguro me estoy olvidando de varias. Me encanta que tengamos nuestro propio diccionario de tonterías y cariño. Es una forma muy nuestra de decir «te quiero» sin decirlo siempre igual. ♡",
+  "sticker": "🧀 🥖 💬 💗",
+  "detail": "Diccionario oficial de Zezé y Rubi: idioma raro, significado bonito."
+ },
+ {
+  "title": "Una carta para mi Rubi",
+  "text": "Mi Rubi:\n\nNo sé si te lo digo tantas veces como debería, pero me haces muy feliz. Me gusta tenerte en mis días, contarte mis cosas y saber que puedo compartir contigo hasta las tonterías más pequeñas. A veces me pongo a recordar cómo empezamos a hablar y me sorprende todo lo que hemos vivido desde aquel 30 de marzo.\n\nGracias por tus abrazos, por tus besitos, por hacerme reír y por esos momentos en los que me haces sentir que estoy justo donde quiero estar. No quiero que pienses que tienes que ser perfecta conmigo; me gustas siendo tú, con tus ocurrencias, tus días buenos, tus días complicados y todas esas cositas que te hacen ser mi Rubi.\n\nQuiero seguir creando recuerdos contigo, aprender a cuidarte mejor y que nunca nos falten motivos para reírnos juntos. Te quiero muchísimo, mi amorcito, mi quesito y mi niña hermosa.\n\nCon amor,\nZezé ♡",
+  "sticker": "✉️ 💌 🕯️",
+  "detail": "Una carta escrita para ti, para que puedas volver a leerla cuando quieras."
+ },
+ {
+  "title": "No te vayas todavía",
+  "text": "Me acuerdo de cuando ya tenía que irme a marinera porque iba tarde y tú me abrazaste fuerte y me pediste que no me fuera. Fue un gesto tan sencillo y, a la vez, tan especial para mí. Me hizo sentir que querías tenerme cerquita un ratito más. A veces son esos momentos espontáneos los que más se quedan en la memoria. Yo también habría querido quedarme un poquito más contigo. ♡",
+  "sticker": "🫂 💗 🩰",
+  "detail": "Un recuerdo de ese abrazo antes de ir a marinera."
+ },
+ {
+  "title": "Informe oficial de Guillerma",
+  "text": "COMUNICADO IMPORTANTE: Guillerma ha supervisado este calendario y confirma que Rubi merece muchos mimos. Su evaluación incluye: dormir en lugares inesperados, aparecer cuando nadie la llama, mirar a todos con autoridad y exigir atención cuando le apetece. Veredicto final: aprobada como jefecita de la casa y guardiana de los cariñitos. 🐾",
+  "sticker": "🐈‍⬛ 🐾 📋",
+  "detail": "SELLO: APROBADO POR LA INSPECTORA GUILLERMA."
+ },
+ {
+  "title": "Una cita sorpresa",
+  "text": "Esta es una invitación misteriosa para una salida que voy a organizar con cariño. Puede ser un paseo, un postrecito, descubrir un lugar nuevo o simplemente sentarnos a conversar. No te voy a contar todos los detalles porque parte de la gracia es la sorpresa. Solo guarda un ratito para nosotros y ven con ganas de pasarla bonito. ♡",
+  "sticker": "🎀 🎟️ 💌",
+  "detail": "INVITACIÓN PARA DOS · Fecha y destino por revelar."
+ },
+ {
+  "title": "Mi casualidad favorita",
+  "text": "De todas las casualidades bonitas, tú eres mi favorita. Y no lo digo solo por cómo empezó nuestra historia, sino por todas las pequeñas cosas que vinieron después: las conversaciones, los apodos, las canciones y los recuerdos que fuimos juntando. Qué bonito que, entre tantas posibilidades, nos haya tocado encontrarnos. ♡",
+  "sticker": "🌷 ✨ 💗",
+  "detail": "Una frase para guardar en un cuadrito."
+ },
+ {
+  "title": "Un rinconcito kawaii",
+  "text": "Hoy toca una pausa tierna: Chiikawa, Hachiware, Kurimanju, ositos y todas esas caritas que dan ganas de llenar de stickers. Mi misión es que esta puertita te saque una sonrisa. Si tuvieras que elegir uno para que nos acompañe todo el día, ¿cuál sería? Yo digo que necesitamos una colección entera. ♡",
+  "sticker": "🐹 🐻 ⭐ 🎀",
+  "detail": "Mini colección kawaii: caritas, estrellitas, corazones y ositos."
+ },
+ {
+  "title": "Una promesa bonita",
+  "text": "No te voy a prometer que todos los días serán perfectos, porque sé que la vida también tiene días cansados y momentos difíciles. Pero sí quiero poner de mi parte para escucharte, hablar las cosas, respetarte y cuidar lo que estamos construyendo. Quiero que podamos seguir riéndonos por tonterías, acompañándonos y disfrutando de los ratitos sencillos. Para mí, querer bonito también está en esos detalles de todos los días. ♡",
+  "sticker": "🤍 🎀 🕊️",
+  "detail": "Una promesa no de perfección, sino de cuidado y cariño."
+ },
+ {
+  "title": "Tres recuerdos, una historia",
+  "text": "Si tuviera que elegir tres recuerdos para nuestro pequeño álbum, pondría uno que nos haga reír, uno de esos abrazos que quisiera repetir y una foto en la que se note lo felices que estábamos. Cada fotografía guarda algo distinto, pero todas tienen algo en común: son pedacitos de una historia que me encanta seguir escribiendo contigo. Hoy te dejo este álbum imaginario para que elijamos más recuerdos y lo llenemos juntos. ♡",
+  "sticker": "📸 🖼️ 💗 ✨",
+  "detail": "Álbum de tres momentos: uno divertido, uno tierno y uno para repetir."
+ },
+ {
+  "title": "El gran día",
+  "text": "Mi Rubi, llegamos a la última puertita. Quería terminar este calendario diciéndote gracias. Gracias por aquella primera conversación del 30 de marzo, por cada abrazo, cada beso, cada canción compartida y cada tontería que terminó convirtiéndose en una broma nuestra. Me gusta nuestra historia incluso con sus días normales, porque son esos días los que también hacen que todo sea real.\n\nOjalá esta Navidad te encuentre rodeada de cariño y con muchas razones para sonreír. Yo quiero seguir sumando paseos, fotos, canciones, cumpleaños de Guillerma, carreras de Amy y un montón de recuerdos que todavía no existen.\n\nY tengo una invitación pendiente para ti: quiero que tengamos una salida especial, solo para nosotros, para celebrar todo lo bonito que hemos vivido y todo lo que todavía nos queda por vivir.\n\nFeliz Navidad, mi amorcito. Te quiero muchísimo. Gracias por ser tú.\n\nCon todo mi cariño,\nZezé ♡",
+  "sticker": "🎄 🎁 💋 ✨ ❤️",
+  "detail": "Sorpresa final: una invitación para compartir una salida especial juntos.",
+  "grand": true
+ }
 ];
 const calendar=document.getElementById('calendar');
 const modal=document.getElementById('modal');
@@ -202,30 +360,24 @@ function showSurprise(day){
  const item=surprises[day-1];
  modal.classList.remove('grand-finale','flower-welcome','paw-day','anniversary-day');
  if(day===1)modal.classList.add('flower-welcome');
- if(day===6)modal.classList.add('paw-day');
+ if(day===6||day===18)modal.classList.add('paw-day');
  if(day===13)modal.classList.add('anniversary-day');
  const oldParty=document.querySelector('.party-decor');if(oldParty)oldParty.remove();
  document.getElementById('modalDay').textContent='Diciembre · Día '+day+' · Para Rubi';
  document.getElementById('modalTitle').textContent=item.title;
  document.getElementById('modalText').textContent=item.text;
  extra.innerHTML='';
- if(item.sticker){const s=document.createElement('div');s.className='placeholder';s.textContent=item.sticker+'  un detallito para ti  '+item.sticker;extra.appendChild(s);}
- if(item.image){const img=document.createElement('img');img.src=item.image;img.alt='Un recuerdo de Rubi y Zezé';extra.appendChild(img);}
- if(item.photoPlaceholder){const p=document.createElement('div');p.className='placeholder';p.textContent='♡ '+item.photoPlaceholder+' ♡';extra.appendChild(p);}
- else if(item.image==='' && [4,23,24].includes(day)){const p=document.createElement('div');p.className='placeholder';p.textContent='♡ Zezé: aquí puedes añadir una foto de ustedes ♡';extra.appendChild(p);}
- if(item.letterPlaceholder){const p=document.createElement('div');p.className='placeholder';p.textContent='✉️ '+item.letterPlaceholder;extra.appendChild(p);}
- if(item.youtubeEmbed){const frame=document.createElement('iframe');frame.src=item.youtubeEmbed;frame.title='Demorado/3:30 — DPOS';frame.loading='lazy';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;extra.appendChild(frame);}
+ const art=document.createElement('div');art.className='surprise-art';art.textContent=item.sticker||'♡';extra.appendChild(art);
+ if(item.detail){const d=document.createElement('div');d.className='surprise-detail';d.textContent=item.detail;extra.appendChild(d);}
+ if(item.timeline){const t=document.createElement('div');t.className='timeline';item.timeline.forEach(line=>{const row=document.createElement('div');row.textContent=line;t.appendChild(row);});extra.appendChild(t);}
  if(item.link)addLink(item.link,item.linkLabel||'Abrir canción ♫');
- if(item.audio)addLink(item.audio,'Escuchar audio de Zezé 🎧');
- if(item.audio===''){const p=document.createElement('div');p.className='placeholder';p.textContent='♡ Espacio reservado para tu audio, Zezé ♡';extra.appendChild(p);}
-
  if(day===24){
   modal.classList.add('grand-finale');
   const party=document.createElement('div');party.className='party-decor';party.setAttribute('aria-hidden','true');
-  ['💋','😘','💋','😘','💋','💋'].forEach(k=>{const s=document.createElement('span');s.className='kiss';s.textContent=k;party.appendChild(s);});
-  for(let i=0;i<3;i++){const f=document.createElement('span');f.className='firework';party.appendChild(f);}
+  ['💋','😘','💋','😘','💋','💋','❤️','💗'].forEach(k=>{const s=document.createElement('span');s.className='kiss';s.textContent=k;party.appendChild(s);});
+  for(let i=0;i<4;i++){const f=document.createElement('span');f.className='firework';party.appendChild(f);}
   const colors=['#f5d58f','#f2a9bd','#fff0d0','#c98aa5','#e9c36f'];
-  for(let i=0;i<46;i++){const b=document.createElement('span');b.className='confetti';b.style.setProperty('--left',(Math.random()*100)+'%');b.style.setProperty('--fall',(3+Math.random()*3)+'s');b.style.setProperty('--delay',(-Math.random()*5)+'s');b.style.background=colors[i%colors.length];party.appendChild(b);}
+  for(let i=0;i<64;i++){const b=document.createElement('span');b.className='confetti';b.style.setProperty('--left',(Math.random()*100)+'%');b.style.setProperty('--fall',(2.8+Math.random()*3.5)+'s');b.style.setProperty('--delay',(-Math.random()*5)+'s');b.style.background=colors[i%colors.length];party.appendChild(b);}
   modal.appendChild(party);
  }
  modal.classList.add('show');
