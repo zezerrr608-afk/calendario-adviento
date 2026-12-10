@@ -276,6 +276,11 @@ html{scroll-behavior:smooth}
 @keyframes plushSway{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-5px)}}
 @media(max-width:1120px){.side-decoration{display:none}}
 @media(prefers-reduced-motion:reduce){.side-decoration *{animation:none!important}}
+
+/* ETAPA 1: CORAZONCITOS INTERACTIVOS */
+.heart-spark{position:fixed;z-index:30;pointer-events:none;left:var(--hx);top:var(--hy);font-size:var(--hs);line-height:1;filter:drop-shadow(0 2px 5px #26081755);animation:heartRise 950ms ease-out forwards;will-change:transform,opacity}
+@keyframes heartRise{0%{opacity:0;transform:translate(-50%,-20%) scale(.45) rotate(-12deg)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--hd)), -95px) scale(1.18) rotate(var(--hr))}}
+@media(prefers-reduced-motion:reduce){.heart-spark{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -692,6 +697,23 @@ document.getElementById('counter').textContent=opened+' de 24 sorpresas desbloqu
 document.getElementById('close').addEventListener('click',()=>{modal.classList.remove('show','grand-finale','flower-welcome','paw-day','anniversary-day');const p=document.querySelector('.party-decor');if(p)p.remove();});
 modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('show','grand-finale','flower-welcome','paw-day','anniversary-day');const p=document.querySelector('.party-decor');if(p)p.remove();}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('show','grand-finale');const p=document.querySelector('.party-decor');if(p)p.remove();}});
+
+/* ETAPA 1: PEQUENOS CORAZONES AL TOCAR LA PAGINA */
+(function(){
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced)return;
+ let lastHeart=0;
+ document.addEventListener('click',function(e){
+  if(e.target.closest('a, input, textarea, select, .gift-action, .secret-envelope, .cat-pet-button, .feature-controls, .quiz-option, .feature-main-button, .close'))return;
+  const now=Date.now();if(now-lastHeart<95)return;lastHeart=now;
+  const palette=['💗','♡','💕','♥'];
+  for(let i=0;i<3;i++){
+   const heart=document.createElement('span');heart.className='heart-spark';heart.setAttribute('aria-hidden','true');heart.textContent=palette[(Math.random()*palette.length)|0];
+   heart.style.setProperty('--hx',(e.clientX+(i-1)*13)+'px');heart.style.setProperty('--hy',(e.clientY+4)+'px');heart.style.setProperty('--hs',(15+Math.random()*10)+'px');heart.style.setProperty('--hd',(-18+Math.random()*36)+'px');heart.style.setProperty('--hr',(-25+Math.random()*50)+'deg');
+   document.body.appendChild(heart);window.setTimeout(()=>heart.remove(),1050);
+  }
+ },{passive:true});
+})();
 </script>
 </body>
 </html>
