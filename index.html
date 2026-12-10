@@ -322,6 +322,28 @@ html{scroll-behavior:smooth}
  .plush-interactive:hover .plush-couple,.plush-interactive.is-reacting .plush-couple,.album-frame.photo-changing img,.secret-message,.modal.paper-motion-1 .paper,.modal.paper-motion-2 .paper,.modal.paper-motion-3 .paper,.modal.paper-motion-4 .paper{animation:none!important}
 }
 
+
+/* ETAPA 7: PELUCHITOS VIVOS */
+.side-right.plush-interactive{display:block;pointer-events:auto;isolation:isolate}
+.plush-couple{cursor:pointer;transform-origin:50% 88%;transition:filter .25s}
+.plush-speech{position:relative;max-width:185px;min-height:42px;padding:9px 11px;border-radius:15px 15px 15px 5px;background:#fff8ef;color:#71364a;font:12px/1.5 Georgia,serif;box-shadow:0 6px 18px #17071144;border:1px solid #e6c48a}
+.plush-controls{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:7px}
+.plush-controls button{border:1px solid #e6c48a;border-radius:18px;padding:6px 8px;background:#fff4e8;color:#71364a;font:10px Arial,sans-serif;cursor:pointer}
+.plush-controls button:hover,.plush-controls button:focus-visible{transform:translateY(-2px);background:#f8dce8;outline:2px solid #f4c7d6}
+.plush-interactive.mood-happy .plush-couple{animation:plushHappy .72s ease}.plush-interactive.mood-love .plush-couple{animation:plushLove .95s ease}.plush-interactive.mood-surprise .plush-couple{animation:plushSurprise .7s ease}.plush-interactive.mood-dance .plush-couple{animation:plushDance 1.15s ease-in-out}.plush-interactive.mood-hug .plush-couple{animation:plushHug .8s ease}.plush-interactive.mood-wink .plush-couple{animation:plushWink .65s ease}.plush-interactive.mood-curious .plush-couple{animation:plushCurious .75s ease}
+.plush-float-heart{position:absolute;z-index:3;pointer-events:none;left:var(--px);top:var(--py);font-size:var(--ps);animation:plushHeart 1.25s ease-out forwards}
+@keyframes plushHappy{0%,100%{transform:translateY(0)}25%{transform:translateY(-12px) rotate(-4deg)}50%{transform:translateY(2px) rotate(4deg)}75%{transform:translateY(-6px)}}
+@keyframes plushLove{0%,100%{transform:scale(1) rotate(0)}35%{transform:scale(1.08) rotate(-3deg)}70%{transform:scale(1.04) rotate(3deg)}}
+@keyframes plushSurprise{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-13px) scale(1.06)}55%{transform:translateY(1px) scale(.98)}}
+@keyframes plushDance{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-9deg) translateY(-5px)}40%{transform:rotate(9deg) translateY(-9px)}60%{transform:rotate(-8deg) translateY(-4px)}80%{transform:rotate(7deg) translateY(-7px)}}
+@keyframes plushHug{0%,100%{transform:scale(1)}35%{transform:scale(1.12,.94)}65%{transform:scale(1.06,1.02)}}
+@keyframes plushWink{0%,100%{transform:rotate(0)}30%{transform:rotate(5deg) scale(1.05)}65%{transform:rotate(-4deg)}}
+@keyframes plushCurious{0%,100%{transform:rotate(0)}35%{transform:rotate(-7deg) translateY(-5px)}70%{transform:rotate(5deg)}}
+@keyframes plushHeart{0%{opacity:0;transform:translate(-50%,0) scale(.45)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--pd)),-78px) scale(1.2) rotate(18deg)}}
+@media(max-width:1120px){.side-right.plush-interactive{display:block;position:fixed;right:8px;bottom:8px;top:auto;width:116px;min-height:0;padding:7px 6px;border:1px solid #d8b77e;border-radius:18px;background:linear-gradient(155deg,#5a1d34f2,#32101ff5);box-shadow:0 8px 25px #12040dbb;z-index:24;filter:none}.side-right .side-sparkles,.side-right .side-pets{display:none}.side-right .plush-couple{width:100%;max-height:92px}.side-right .plush-label{font-size:11px;margin-top:-4px}.side-right .plush-speech{font-size:10px;line-height:1.3;min-height:32px;padding:6px 7px;margin-top:5px}.side-right .plush-controls{gap:3px;margin-top:5px}.side-right .plush-controls button{font-size:9px;padding:5px 6px}}
+@media(max-width:380px){.side-right.plush-interactive{width:104px;right:5px;bottom:5px}.side-right .plush-couple{max-height:78px}}
+@media(prefers-reduced-motion:reduce){.plush-interactive.mood-happy .plush-couple,.plush-interactive.mood-love .plush-couple,.plush-interactive.mood-surprise .plush-couple,.plush-interactive.mood-dance .plush-couple,.plush-interactive.mood-hug .plush-couple,.plush-interactive.mood-wink .plush-couple,.plush-interactive.mood-curious .plush-couple,.plush-float-heart{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -332,9 +354,9 @@ html{scroll-behavior:smooth}
  <span class="side-bauble bauble-a"></span><span class="side-bauble bauble-b"></span>
  <span class="side-caption">hecho con amor</span>
 </aside>
-<aside class="side-decoration side-right plush-interactive" id="rubi-side-right" role="button" tabindex="0" aria-label="Toca a Zezé y Rubi para escuchar un mensajito">
+<aside class="side-decoration side-right plush-interactive" id="rubi-side-right" role="group" aria-label="Rincón interactivo de Zezé y Rubi">
  <div class="side-sparkles" aria-hidden="true">✧　♡　✦</div>
- <svg class="plush-couple" viewBox="0 0 260 218" role="img" aria-labelledby="plush-title plush-desc">
+ <svg class="plush-couple" id="plushArtwork" viewBox="0 0 260 218" role="button" tabindex="0" focusable="true" aria-label="Toca a los muñequitos para que reaccionen" aria-labelledby="plush-title plush-desc">
   <title id="plush-title">Muñequitos de peluche de Zezé y Rubi</title>
   <desc id="plush-desc">Dos pequeños muñecos de peluche marrones inspirados en muñecos clásicos, juntitos y sosteniendo un corazón con las iniciales Z más R.</desc>
   <defs>
@@ -358,7 +380,8 @@ html{scroll-behavior:smooth}
   <g font-size="15"><text x="20" y="30">✦</text><text x="225" y="24">✧</text><text x="20" y="199">🐾</text><text x="220" y="198">🐶</text></g>
  </svg>
  <div class="plush-label">Zezé <span>♡</span> Rubi</div>
- <div class="plush-speech" id="plushSpeech" aria-live="polite">Toca aquí ♡</div>
+ <div class="plush-speech" id="plushSpeech" aria-live="polite">¡Holiii, Rubi! Somos tus peluchitos guardianes. Tócanos ♡</div>
+ <div class="plush-controls"><button type="button" data-plush-action="hint">🔎 Pista</button><button type="button" data-plush-action="hug">🫂 Abrazo</button><button type="button" data-plush-action="dance">💃 Bailar</button></div>
  <div class="side-pets" aria-hidden="true">🐈‍⬛　🐾　🐶</div>
 </aside>
 <header>
@@ -663,6 +686,7 @@ function typeLetter(element,content){if(![1,16,22,24].includes(Number(document.g
 function showSurprise(day){
  const item=surprises[day-1];
  markDiscovered(day);
+ if(window.rubiPlushReact)window.rubiPlushReact('open',day);
  modal.classList.remove('grand-finale','flower-welcome','paw-day','anniversary-day');
  modal.classList.remove('paper-motion-1','paper-motion-2','paper-motion-3','paper-motion-4');
  modal.classList.add('paper-motion-'+(((day-1)%4)+1));
@@ -759,21 +783,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.rem
  },{passive:true});
 })();
 
-/* ETAPA 2: REACCIONES DE ZEZE Y RUBI */
+/* ETAPA 7: PERSONALIDAD Y CONVERSACIONES DE ZEZE + RUBI */
 (function(){
- const couple=document.getElementById('rubi-side-right');
- const speech=document.getElementById('plushSpeech');
- if(couple&&speech){
-  const lines=['Zezé dice: te guardé un abrazo. ♡','Rubi, eres su persona favorita. 💗','¡Un besito de parte de los dos! 😘','Guillerma y Amy también mandan saluditos. 🐾','Nuestro corazoncito dice Z+R. ✨','Qué bonito es seguir sumando recuerdos.'];
-  let n=0;
-  const react=()=>{
-   speech.textContent=lines[n%lines.length];n++;
-   couple.classList.remove('is-reacting');void couple.offsetWidth;couple.classList.add('is-reacting');
-   window.setTimeout(()=>couple.classList.remove('is-reacting'),700);
-  };
-  couple.addEventListener('click',react);
-  couple.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();react();}});
- }
+ const box=document.getElementById('rubi-side-right'),art=document.getElementById('plushArtwork'),speech=document.getElementById('plushSpeech');if(!box||!art||!speech)return;
+ let idx=0,timer;
+ const lines=[['¡Rubi! Llegasteee. Guardamos un abrazo especialmente para ti. ♡','love'],['Zezé: yo quería poner mil corazones, pero Rubi dijo que ya eran demasiados. (No eran demasiados).','happy'],['Rubi: shhh… tengo una pista guardada para ti. Acércate. 🤫','curious'],['Los dos: si pudiéramos pausar el tiempo, elegiríamos uno de nuestros paseítos. 🌷','love'],['Zezé: ¿un besito? Rubi: dos. Bueno… mejor muchos. 😚','wink'],['Guillerma está vigilando que recibas suficientes cariñitos. 🐾','happy'],['Amy propuso una carrera. Nosotros preferimos caminar juntitos. 🐶','dance'],['Tenemos una misión: llenar este calendario de recuerdos que todavía no existen. ✨','happy'],['Rubi, no abras todo tan rápido… ¡queremos sorprenderte! 🎁','surprise'],['Psst: hay un regalo con música y otro que guarda palabras muy nuestras. 🎶','curious'],['Z+R: dos peluchitos, un corazón y un montón de historias por delante.','hug']];
+ const clues={1:'Flores y un saludo especial.',2:'Una cartita escondida.',3:'Un cupón canjeable por un abrazo.',4:'Amy tiene algo que decir sobre el parque.',5:'Música para acompañar un recuerdo.',6:'La jefecita Guillerma hará una aparición.',7:'Una frase bonita para guardar.',8:'Otra pequeña sorpresa musical.',9:'Un abrazo que se quedó en el corazón.',10:'Un plan pendiente para dos.',11:'Una canción especial para nosotros.',12:'Nuestro humor absurdo tendrá su momento.',13:'El día 11 y mucho rojo.',14:'Una cita creativa y dibujos.',15:'Nuestro diccionario secreto.',16:'Una carta para leer despacito.',17:'Un abrazo que Zezé recuerda.',18:'Guillerma vuelve a inspeccionar.',19:'Una invitación misteriosa.',20:'Una casualidad que se volvió historia.',21:'Un rincón lleno de cositas kawaii.',22:'Una promesa de detalles.',23:'Un álbum de recuerdos.',24:'Una celebración y una invitación para seguir creando recuerdos.'};
+ function mood(m){box.classList.remove('mood-happy','mood-love','mood-surprise','mood-dance','mood-hug','mood-wink','mood-curious','is-reacting');void art.getBoundingClientRect();box.classList.add('mood-'+m,'is-reacting');clearTimeout(timer);timer=setTimeout(()=>box.classList.remove('is-reacting','mood-'+m),1350);}
+ function say(t,m='happy'){speech.textContent=t;speech.animate?.([{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:280});mood(m);}
+ function hearts(){['💗','♡','💕','✨'].forEach((h,n)=>{const x=document.createElement('span');x.className='plush-float-heart';x.textContent=h;x.style.setProperty('--px',(25+n*22)+'%');x.style.setProperty('--py','20%');x.style.setProperty('--ps',(14+n%2*6)+'px');x.style.setProperty('--pd',(-18+n*12)+'px');box.appendChild(x);setTimeout(()=>x.remove(),1300);});}
+ function nextDay(){const seen=typeof getDiscovered==='function'?getDiscovered():[];for(let d=1;d<=24;d++)if(!seen.includes(d))return d;return 24;}
+ function hint(){const d=nextDay();say('Pista del próximo regalo · Día '+d+': '+clues[d]+' 🔎','curious');}
+ function react(kind,day){if(kind==='open'){const d=nextDay();say('¡Abriste el día '+day+'! Estamos orgullosísimos de ti. 💗 '+(d!==day?'Pista del día '+d+': '+clues[d]:'¡Ya descubriste los 24 regalitos!'),'surprise');}if(kind==='gift'){say('¡Sorpresa extra desbloqueada! Zezé y Rubi están repartiendo corazoncitos. ♡','love');hearts();}if(kind==='letter'){say('Una cartita abierta… ahora queremos saber qué parte te gustó más. 💌','love');hearts();}if(kind==='quiz')say('¡Respuesta recibida! Estamos jugando contigo desde nuestra esquinita. 🤭','happy');if(kind==='album')say('¡Esa foto merece un marco dorado y un abrazo! 📸','love');if(kind==='star'){say('Encendiste una estrellita de nuestra historia. Pide un deseo bonito. ✨','surprise');hearts();}if(kind==='cat')say('¡Guillerma recibió mimos! Ahora nosotros también queremos uno. 🐾','happy');}
+ function speak(){const p=lines[idx++%lines.length];say(p[0],p[1]);}
+ art.addEventListener('click',speak);art.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speak();}});
+ box.querySelectorAll('[data-plush-action]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.plushAction==='hint')hint();if(b.dataset.plushAction==='hug'){say('¡ABRAZO DE PELUCHE EN CAMINO! Zezé y Rubi te mandan uno enorme. 🫂💗','hug');hearts();}if(b.dataset.plushAction==='dance')say('¡Bailecito de dos peluchitos! Un pasito de Zezé, otro de Rubi… ¡y vuelta! 💃🕺','dance');}));
+ document.addEventListener('click',e=>{const t=e.target.closest('.gift-action,.secret-envelope,.quiz-option,#albumPrev,#albumNext,.sky-star,.cat-pet-button');if(!t)return;if(t.matches('.gift-action'))react('gift');else if(t.matches('.secret-envelope'))react('letter');else if(t.matches('.quiz-option'))react('quiz');else if(t.matches('#albumPrev,#albumNext'))react('album');else if(t.matches('.sky-star'))react('star');else if(t.matches('.cat-pet-button'))react('cat');});
+ window.rubiPlushReact=react;window.rubiPlushHint=hint;say('¡Holiii, Rubi! Somos tus dos peluchitos guardianes. Toca la carita, pide una pista o danos un abrazo. ♡','love');
 })();
 /* ETAPA 3: ALBUM CON ACABADO POLAROID */
 (function(){
