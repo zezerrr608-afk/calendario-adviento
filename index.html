@@ -390,6 +390,75 @@ html{scroll-behavior:smooth}
  #rubi-side-right .plush-controls button{min-height:40px!important;font-size:11px!important}
 }
 
+
+/* REVISION RESPONSIVE: EVITAR APRETUJONES Y SOLAPAMIENTOS EN CELULARES */
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,iframe,video{max-width:100%}
+header{padding-left:clamp(12px,4vw,24px);padding-right:clamp(12px,4vw,24px)}
+header h1{max-width:100%;font-size:clamp(22px,5.6vw,40px);letter-spacing:clamp(1px,.8vw,7px);overflow-wrap:anywhere}
+.eyebrow{font-size:clamp(9px,2.4vw,11px);letter-spacing:clamp(2px,.7vw,5px)}
+.counter{max-width:100%;white-space:normal;line-height:1.5}
+main{width:100%;min-width:0}
+.grid{width:100%;min-width:0}
+.door{min-width:0;padding-left:6px;padding-right:6px}
+.door .label{max-width:calc(100% - 12px);overflow-wrap:anywhere;text-align:right}
+.paper,#modalExtra,.feature-section,.countdown-panel,.progress-panel,.story-panel,.memory-sky{min-width:0;overflow-wrap:anywhere}
+#modalText{overflow-wrap:anywhere}
+#modalExtra a,.feature-controls button,.modal-nav button,.gift-action,.secret-envelope,.cat-pet-button,.quiz-option,.feature-main-button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:650px){
+ body{padding-bottom:148px}
+ header:before,header:after{font-size:22px;top:8px}
+ header h1{line-height:1.12}
+ .intro{padding-inline:2px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .door{min-height:118px}
+ .door:nth-child(5n+1){min-height:132px}
+ .door:nth-child(7n+2){min-height:108px}
+ .door:nth-child(24){grid-column:span 2;grid-row:span 2;min-height:228px}
+ .countdown-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .countdown-grid div{min-width:0;padding:9px 2px}
+ .countdown-grid span{font-size:9px;letter-spacing:.4px}
+ .sky-stars{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .side-right.plush-interactive{
+  position:fixed!important;left:50%!important;right:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;top:auto!important;
+  transform:translateX(-50%)!important;width:calc(100vw - 20px)!important;max-width:420px!important;min-height:0!important;
+  display:grid!important;grid-template-columns:78px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+  align-items:center!important;gap:3px 9px!important;padding:7px 9px!important;margin:0!important;
+  border:1px solid #d8b77e!important;border-radius:16px!important;background:linear-gradient(155deg,#5a1d34f5,#32101ff8)!important;
+  box-shadow:0 7px 22px #12040dcc!important;z-index:9999!important;filter:none!important
+ }
+ #rubi-side-right .side-sparkles,#rubi-side-right .side-pets{display:none!important}
+ #rubi-side-right .plush-couple{grid-column:1;grid-row:1;width:76px!important;max-height:66px!important;margin:auto;pointer-events:none!important}
+ #rubi-side-right .plush-label{grid-column:1;grid-row:2;margin:0!important;font-size:10px!important;line-height:1.1;text-align:center}
+ #rubi-side-right .plush-speech{grid-column:2;grid-row:1;max-width:none!important;min-height:0!important;margin:0!important;padding:6px 8px!important;font-size:10px!important;line-height:1.3!important;text-align:left}
+ #rubi-side-right .plush-controls{grid-column:2;grid-row:2;display:flex!important;flex-wrap:nowrap!important;justify-content:stretch!important;gap:5px!important;margin:0!important}
+ #rubi-side-right .plush-controls button{flex:1 1 0!important;min-width:0!important;min-height:36px!important;padding:6px 5px!important;font-size:10px!important;line-height:1.15!important;white-space:normal!important}
+ .feature-controls{gap:7px}
+ .feature-controls button{min-height:42px}
+ .album-frame.polaroid-frame img{height:clamp(170px,55vw,230px)}
+ .modal{padding:8px}
+ .modal .paper{width:100%;margin:6px auto;padding:31px 14px 19px}
+ #modalTitle{padding:0 12px;font-size:clamp(22px,6.5vw,29px)}
+ #modalText{font-size:15px;line-height:1.65}
+}
+@media(max-width:390px){
+ header:before,header:after{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .door{min-height:112px}
+ .door:nth-child(5n+1){min-height:124px}
+ .door:nth-child(7n+2){min-height:104px}
+ .door:nth-child(24){grid-column:span 2;min-height:218px}
+ .side-right.plush-interactive{grid-template-columns:68px minmax(0,1fr)!important;gap:3px 7px!important;padding:6px 7px!important}
+ #rubi-side-right .plush-couple{width:66px!important;max-height:58px!important}
+ #rubi-side-right .plush-label{font-size:9px!important}
+ #rubi-side-right .plush-speech{font-size:9px!important;padding:5px 6px!important}
+ #rubi-side-right .plush-controls{gap:4px!important}
+ #rubi-side-right .plush-controls button{font-size:9px!important;min-height:34px!important;padding:5px 3px!important}
+ body{padding-bottom:136px}
+ .counter{font-size:11px;letter-spacing:.3px;padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){.side-right.plush-interactive{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
@@ -476,7 +545,6 @@ html{scroll-behavior:smooth}
  <div class="plush-controls"><button type="button" data-plush-action="hint">🔎 Pista</button><button type="button" data-plush-action="hug">🫂 Abrazo</button><button type="button" data-plush-action="dance">💃 Bailar</button></div>
  <div class="side-pets" aria-hidden="true">🐈‍⬛　🐾　🐶</div>
 </aside>
-<header>
 <header>
  <div class="eyebrow">CALENDARIO DE ADVIENTO</div>
  <h1>para rubi</h1>
@@ -856,7 +924,7 @@ surprises.forEach((item,index)=>{
 document.getElementById('counter').textContent=opened+' de 24 sorpresas desbloqueadas ♡';
 document.getElementById('close').addEventListener('click',()=>{modal.classList.remove('show','grand-finale','flower-welcome','paw-day','anniversary-day');const p=document.querySelector('.party-decor');if(p)p.remove();});
 modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('show','grand-finale','flower-welcome','paw-day','anniversary-day');const p=document.querySelector('.party-decor');if(p)p.remove();}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('show','grand-finale');const p=document.querySelector('.party-decor');if(p)p.remove();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('show','grand-finale','flower-welcome','paw-day','anniversary-day');const p=document.querySelector('.party-decor');if(p)p.remove();}});
 
 /* ETAPA 1: PEQUENOS CORAZONES AL TOCAR LA PAGINA */
 (function(){
