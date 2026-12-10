@@ -344,7 +344,7 @@ html{scroll-behavior:smooth}
 @media(max-width:380px){.side-right.plush-interactive{width:104px;right:5px;bottom:5px}.side-right .plush-couple{max-height:78px}}
 @media(prefers-reduced-motion:reduce){.plush-interactive.mood-happy .plush-couple,.plush-interactive.mood-love .plush-couple,.plush-interactive.mood-surprise .plush-couple,.plush-interactive.mood-dance .plush-couple,.plush-interactive.mood-hug .plush-couple,.plush-interactive.mood-wink .plush-couple,.plush-interactive.mood-curious .plush-couple,.plush-float-heart{animation:none!important}}
 
-</style>
+\n/* RESPUESTAS VISIBLES Y TOQUES FIABLES PARA LOS MONCHICHIS */\n.plush-interactive .plush-controls{position:relative;z-index:3;pointer-events:auto}.plush-interactive .plush-controls button{position:relative;z-index:4;pointer-events:auto;touch-action:manipulation;transition:transform .18s,background .18s,box-shadow .18s}.plush-interactive .plush-controls button.is-active{background:#f2c9d9;color:#64243c;transform:scale(1.08);box-shadow:0 0 0 2px #f7dfeb,0 5px 13px #17071155}.plush-interactive .plush-speech{z-index:2;overflow-wrap:anywhere}\n</style>
 </head>
 <body>
 <!-- Decoración lateral: pequeño mundo navideño de Rubi y Zezé -->
@@ -843,7 +843,26 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.rem
  function react(kind,day){if(kind==='open'){const d=nextDay();say('¡Abriste el día '+day+'! Estamos orgullosísimos de ti. 💗 '+(d!==day?'Pista del día '+d+': '+clues[d]:'¡Ya descubriste los 24 regalitos!'),'surprise');}if(kind==='gift'){say('¡Sorpresa extra desbloqueada! Zezé y Rubi están repartiendo corazoncitos. ♡','love');hearts();}if(kind==='letter'){say('Una cartita abierta… ahora queremos saber qué parte te gustó más. 💌','love');hearts();}if(kind==='quiz')say('¡Respuesta recibida! Estamos jugando contigo desde nuestra esquinita. 🤭','happy');if(kind==='album')say('¡Esa foto merece un marco dorado y un abrazo! 📸','love');if(kind==='star'){say('Encendiste una estrellita de nuestra historia. Pide un deseo bonito. ✨','surprise');hearts();}if(kind==='cat')say('¡Guillerma recibió mimos! Ahora nosotros también queremos uno. 🐾','happy');}
  function speak(){const p=lines[idx++%lines.length];say(p[0],p[1]);}
  art.addEventListener('click',speak);art.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speak();}});
- box.querySelectorAll('[data-plush-action]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.plushAction==='hint')hint();if(b.dataset.plushAction==='hug'){say('¡ABRAZO DE PELUCHE EN CAMINO! Zezé y Rubi te mandan uno enorme. 🫂💗','hug');hearts();}if(b.dataset.plushAction==='dance')say('¡Bailecito de dos peluchitos! Un pasito de Zezé, otro de Rubi… ¡y vuelta! 💃🕺','dance');}));
+ box.querySelectorAll('[data-plush-action]').forEach(b=>{
+  b.setAttribute('aria-live','off');
+  b.addEventListener('click',e=>{
+   e.preventDefault();
+   e.stopPropagation();
+   box.querySelectorAll('[data-plush-action]').forEach(x=>x.classList.remove('is-active'));
+   b.classList.add('is-active');
+   const action=b.dataset.plushAction;
+   if(action==='hint'){
+    try{hint();}catch(err){say('Psst… el próximo regalito guarda una sorpresa muy especial. 🔎','curious');}
+   }else if(action==='hug'){
+    say('¡ABRAZO DE PELUCHE EN CAMINO! Zezé y Rubi te mandan uno enorme. 🫂💗','hug');
+    hearts();
+   }else if(action==='dance'){
+    say('¡MÚSICA, POR FAVOR! Zezé da un pasito, Rubi da una vueltita… ¡y los dos terminan bailando juntitos! 💃🕺✨','dance');
+    hearts();
+   }
+   window.setTimeout(()=>b.classList.remove('is-active'),1100);
+  });
+ });
  document.addEventListener('click',e=>{const t=e.target.closest('.gift-action,.secret-envelope,.quiz-option,#albumPrev,#albumNext,.sky-star,.cat-pet-button');if(!t)return;if(t.matches('.gift-action'))react('gift');else if(t.matches('.secret-envelope'))react('letter');else if(t.matches('.quiz-option'))react('quiz');else if(t.matches('#albumPrev,#albumNext'))react('album');else if(t.matches('.sky-star'))react('star');else if(t.matches('.cat-pet-button'))react('cat');});
  window.rubiPlushReact=react;window.rubiPlushHint=hint;say('¡Holiii, Rubi! Somos tus Monchichis guardianes. Toca la carita, pide una pista o danos un abrazo. ♡','love');
 })();
