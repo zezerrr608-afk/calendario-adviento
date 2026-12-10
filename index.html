@@ -356,31 +356,77 @@ html{scroll-behavior:smooth}
 </aside>
 <aside class="side-decoration side-right plush-interactive" id="rubi-side-right" role="group" aria-label="Rincón interactivo de Zezé y Rubi">
  <div class="side-sparkles" aria-hidden="true">✧　♡　✦</div>
- <svg class="plush-couple" id="plushArtwork" viewBox="0 0 260 218" role="button" tabindex="0" focusable="true" aria-label="Toca a los muñequitos para que reaccionen" aria-labelledby="plush-title plush-desc">
-  <title id="plush-title">Muñequitos de peluche de Zezé y Rubi</title>
-  <desc id="plush-desc">Dos pequeños muñecos de peluche marrones inspirados en muñecos clásicos, juntitos y sosteniendo un corazón con las iniciales Z más R.</desc>
+ <svg class="plush-couple" id="plushArtwork" viewBox="0 0 300 230" role="button" tabindex="0" focusable="true" aria-label="Toca a los Monchichis de Zezé y Rubi para que reaccionen" aria-labelledby="plush-title plush-desc">
+  <title id="plush-title">Monchichis de Zezé y Rubi</title>
+  <desc id="plush-desc">Dos muñequitos originales estilo anime, redonditos y suaves: Zezé es marroncito con cabello corto y Rubi es rosita con cabello largo, un lacito y una carterita. Sostienen un corazón juntos.</desc>
   <defs>
-   <linearGradient id="plushFur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bd8968"/><stop offset="1" stop-color="#80503e"/></linearGradient>
-   <linearGradient id="plushFace" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4d8b9"/><stop offset="1" stop-color="#d8ad8d"/></linearGradient>
-   <filter id="plushShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   <linearGradient id="monchBrown" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9a77d"/><stop offset="1" stop-color="#956044"/></linearGradient>
+   <linearGradient id="monchPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc5d8"/><stop offset="1" stop-color="#e783aa"/></linearGradient>
+   <linearGradient id="monchFace" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe9d8"/><stop offset="1" stop-color="#eec4a8"/></linearGradient>
+   <linearGradient id="monchDress" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5a9c4"/><stop offset="1" stop-color="#c95c85"/></linearGradient>
+   <filter id="monchSoftShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
-  <g filter="url(#plushShadow)" stroke="#684333" stroke-width="2.2" stroke-linejoin="round">
-   <!-- Zezé -->
-   <circle cx="75" cy="56" r="22" fill="url(#plushFur)"/><circle cx="42" cy="60" r="14" fill="#a96f53"/><circle cx="108" cy="60" r="14" fill="#a96f53"/><circle cx="42" cy="60" r="7" fill="#e4bda0" stroke="none"/><circle cx="108" cy="60" r="7" fill="#e4bda0" stroke="none"/>
-   <ellipse cx="75" cy="62" rx="22" ry="20" fill="url(#plushFace)" stroke="none"/><circle cx="67" cy="59" r="2.8" fill="#38251f" stroke="none"/><circle cx="83" cy="59" r="2.8" fill="#38251f" stroke="none"/><ellipse cx="75" cy="68" rx="5" ry="3.5" fill="#815044" stroke="none"/><path d="M69 74 Q75 79 81 74" fill="none" stroke="#815044" stroke-width="1.5"/>
-   <path d="M59 42 Q70 25 88 39 Q81 35 75 43 Q67 39 59 47Z" fill="#60402f"/>
-   <path d="M49 103 Q48 82 75 82 Q102 82 101 103 L105 166 Q75 180 45 166Z" fill="#8d3147"/><path d="M53 108 Q75 121 97 108" fill="none" stroke="#e9c99a" stroke-width="5"/><path d="M50 127 Q36 132 44 146 M100 127 Q114 132 106 146" fill="none" stroke="#bd8968" stroke-width="11" stroke-linecap="round"/><path d="M57 165 L53 183 M91 165 L97 183" stroke="#80503e" stroke-width="13" stroke-linecap="round"/>
-   <!-- Rubi -->
-   <circle cx="181" cy="56" r="22" fill="url(#plushFur)"/><circle cx="148" cy="60" r="14" fill="#a96f53"/><circle cx="214" cy="60" r="14" fill="#a96f53"/><circle cx="148" cy="60" r="7" fill="#e4bda0" stroke="none"/><circle cx="214" cy="60" r="7" fill="#e4bda0" stroke="none"/>
-   <ellipse cx="181" cy="62" rx="22" ry="20" fill="url(#plushFace)" stroke="none"/><circle cx="173" cy="59" r="2.8" fill="#38251f" stroke="none"/><circle cx="189" cy="59" r="2.8" fill="#38251f" stroke="none"/><ellipse cx="181" cy="68" rx="5" ry="3.5" fill="#815044" stroke="none"/><path d="M165 42 Q178 24 197 42 L193 48 Q180 37 168 49Z" fill="#50372d"/><path d="M195 38 Q211 28 214 46 Q203 40 197 49" fill="#50372d"/><path d="M165 44 Q156 34 153 46" fill="none" stroke="#e8a6b8" stroke-width="5" stroke-linecap="round"/>
-   <path d="M155 103 Q154 82 181 82 Q208 82 207 103 L211 166 Q181 180 151 166Z" fill="#d78da5"/><path d="M159 108 Q181 121 203 108" fill="none" stroke="#fff0dc" stroke-width="5"/><path d="M156 127 Q142 132 150 146 M206 127 Q220 132 212 146" fill="none" stroke="#bd8968" stroke-width="11" stroke-linecap="round"/><path d="M163 165 L159 183 M197 165 L201 183" stroke="#80503e" stroke-width="13" stroke-linecap="round"/>
+  <g filter="url(#monchSoftShadow)" stroke-linecap="round" stroke-linejoin="round">
+   <!-- ZEZE: monchichi marroncito, cachetón y de cabello corto -->
+   <g stroke="#80533d" stroke-width="2">
+    <ellipse cx="76" cy="190" rx="23" ry="10" fill="#8c6048" stroke="none"/>
+    <ellipse cx="51" cy="173" rx="13" ry="10" fill="#9a674d"/><ellipse cx="99" cy="173" rx="13" ry="10" fill="#9a674d"/>
+    <ellipse cx="75" cy="139" rx="39" ry="43" fill="url(#monchBrown)"/>
+    <ellipse cx="75" cy="163" rx="37" ry="22" fill="#9d684c" stroke="none"/>
+    <path d="M43 132 Q36 151 48 168 M107 132 Q114 151 102 168" fill="none" stroke="#d7a27b" stroke-width="12"/>
+    <ellipse cx="75" cy="82" rx="44" ry="43" fill="url(#monchBrown)"/>
+    <circle cx="34" cy="88" r="17" fill="#b67c5a"/><circle cx="34" cy="88" r="8" fill="#e9bba0" stroke="none"/>
+    <circle cx="116" cy="88" r="17" fill="#b67c5a"/><circle cx="116" cy="88" r="8" fill="#e9bba0" stroke="none"/>
+    <ellipse cx="75" cy="91" rx="33" ry="29" fill="url(#monchFace)" stroke="none"/>
+    <path d="M44 64 Q47 37 73 38 Q94 37 105 58 Q89 49 78 57 Q63 49 44 70Z" fill="#69432f"/>
+    <path d="M60 48 Q70 34 83 43" fill="none" stroke="#80533d" stroke-width="5"/>
+    <ellipse cx="62" cy="86" rx="5" ry="7" fill="#382a27" stroke="none"/><ellipse cx="87" cy="86" rx="5" ry="7" fill="#382a27" stroke="none"/>
+    <circle cx="64" cy="83" r="1.8" fill="#fff" stroke="none"/><circle cx="89" cy="83" r="1.8" fill="#fff" stroke="none"/>
+    <ellipse cx="75" cy="98" rx="4.2" ry="3" fill="#b66f69" stroke="none"/>
+    <path d="M69 105 Q75 111 81 105" fill="none" stroke="#9c5c57" stroke-width="1.8"/>
+    <ellipse cx="51" cy="101" rx="7" ry="3.5" fill="#e99a9b" stroke="none"/><ellipse cx="99" cy="101" rx="7" ry="3.5" fill="#e99a9b" stroke="none"/>
+    <path d="M47 128 Q75 119 103 128 L109 160 Q76 176 41 160Z" fill="#8d3147"/>
+    <path d="M55 132 Q75 143 96 132" fill="none" stroke="#e9c99a" stroke-width="4"/>
+    <path d="M43 148 Q29 154 39 166 M106 148 Q120 154 111 166" fill="none" stroke="#b98260" stroke-width="12"/>
+    <ellipse cx="58" cy="187" rx="17" ry="9" fill="#80533d"/><ellipse cx="92" cy="187" rx="17" ry="9" fill="#80533d"/>
+   </g>
+   <!-- RUBI: monchichi rosita, cachetona, flequillo largo, lacito y carterita -->
+   <g stroke="#bd6e8e" stroke-width="2">
+    <ellipse cx="221" cy="190" rx="23" ry="10" fill="#d77f9f" stroke="none"/>
+    <ellipse cx="197" cy="173" rx="13" ry="10" fill="#e995b2"/><ellipse cx="245" cy="173" rx="13" ry="10" fill="#e995b2"/>
+    <ellipse cx="221" cy="139" rx="39" ry="43" fill="url(#monchPink)"/>
+    <ellipse cx="221" cy="163" rx="37" ry="22" fill="#e98eae" stroke="none"/>
+    <path d="M189 132 Q182 151 194 168 M253 132 Q260 151 248 168" fill="none" stroke="#ffd1df" stroke-width="12"/>
+    <ellipse cx="221" cy="82" rx="44" ry="43" fill="url(#monchPink)"/>
+    <circle cx="180" cy="88" r="17" fill="#ef9fba"/><circle cx="180" cy="88" r="8" fill="#ffe0e5" stroke="none"/>
+    <circle cx="262" cy="88" r="17" fill="#ef9fba"/><circle cx="262" cy="88" r="8" fill="#ffe0e5" stroke="none"/>
+    <ellipse cx="221" cy="91" rx="33" ry="29" fill="url(#monchFace)" stroke="none"/>
+    <path d="M181 77 Q181 43 214 39 Q246 35 259 67 Q243 54 230 63 Q211 48 194 77 Q190 92 183 106 Q177 91 181 77Z" fill="#80513f"/>
+    <path d="M246 58 Q265 57 267 80 Q268 98 255 111 Q257 88 244 78Z" fill="#80513f"/>
+    <path d="M191 58 Q176 49 180 37 Q194 37 201 49 Q210 34 223 40 Q220 56 206 62Z" fill="#f7a8c4"/>
+    <circle cx="190" cy="43" r="5" fill="#ffe8ef" stroke="none"/><circle cx="213" cy="42" r="5" fill="#ffe8ef" stroke="none"/>
+    <ellipse cx="208" cy="86" rx="5" ry="7" fill="#382a27" stroke="none"/><ellipse cx="234" cy="86" rx="5" ry="7" fill="#382a27" stroke="none"/>
+    <circle cx="210" cy="83" r="1.8" fill="#fff" stroke="none"/><circle cx="236" cy="83" r="1.8" fill="#fff" stroke="none"/>
+    <ellipse cx="221" cy="98" rx="4.2" ry="3" fill="#b66f69" stroke="none"/>
+    <path d="M215 105 Q221 111 227 105" fill="none" stroke="#9c5c57" stroke-width="1.8"/>
+    <ellipse cx="197" cy="101" rx="7" ry="3.5" fill="#ef9bad" stroke="none"/><ellipse cx="245" cy="101" rx="7" ry="3.5" fill="#ef9bad" stroke="none"/>
+    <path d="M193 128 Q221 119 249 128 L255 160 Q222 176 187 160Z" fill="url(#monchDress)"/>
+    <path d="M201 132 Q221 143 242 132" fill="none" stroke="#fff0dc" stroke-width="4"/>
+    <path d="M189 148 Q175 154 185 166 M252 148 Q266 154 256 166" fill="none" stroke="#ffd0df" stroke-width="12"/>
+    <ellipse cx="204" cy="187" rx="17" ry="9" fill="#d77f9f"/><ellipse cx="238" cy="187" rx="17" ry="9" fill="#d77f9f"/>
+    <!-- carterita mini con correa -->
+    <path d="M247 126 Q267 131 265 155" fill="none" stroke="#9b526d" stroke-width="3"/>
+    <rect x="244" y="149" width="23" height="20" rx="7" fill="#f8d8a7" stroke="#bd8b57" stroke-width="2"/>
+    <path d="M249 149 Q255 140 262 149" fill="none" stroke="#bd8b57" stroke-width="2"/>
+    <path d="M253 158 Q256 154 259 158 Q256 163 253 158Z" fill="#d47a9b" stroke="none"/>
+   </g>
   </g>
-  <path d="M127 112 C113 98 99 117 127 139 C155 117 141 98 127 112Z" fill="#c94762" stroke="#fff0dc" stroke-width="2"/>
-  <text x="127" y="126" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#fff8ef">Z+R</text>
-  <g font-size="15"><text x="20" y="30">✦</text><text x="225" y="24">✧</text><text x="20" y="199">🐾</text><text x="220" y="198">🐶</text></g>
+  <path d="M149 116 C135 100 119 120 149 145 C179 120 163 100 149 116Z" fill="#c94762" stroke="#fff0dc" stroke-width="2"/>
+  <text x="149" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#fff8ef">Z+R</text>
+  <g font-size="15"><text x="18" y="25">✦</text><text x="270" y="25">✧</text><text x="18" y="218">♡</text><text x="270" y="218">✦</text></g>
  </svg>
  <div class="plush-label">Zezé <span>♡</span> Rubi</div>
- <div class="plush-speech" id="plushSpeech" aria-live="polite">¡Holiii, Rubi! Somos tus peluchitos guardianes. Tócanos ♡</div>
+ <div class="plush-speech" id="plushSpeech" aria-live="polite">¡Holiii, Rubi! Somos tus Monchichis guardianes. Tócanos ♡</div>
  <div class="plush-controls"><button type="button" data-plush-action="hint">🔎 Pista</button><button type="button" data-plush-action="hug">🫂 Abrazo</button><button type="button" data-plush-action="dance">💃 Bailar</button></div>
  <div class="side-pets" aria-hidden="true">🐈‍⬛　🐾　🐶</div>
 </aside>
@@ -799,7 +845,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.rem
  art.addEventListener('click',speak);art.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speak();}});
  box.querySelectorAll('[data-plush-action]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.plushAction==='hint')hint();if(b.dataset.plushAction==='hug'){say('¡ABRAZO DE PELUCHE EN CAMINO! Zezé y Rubi te mandan uno enorme. 🫂💗','hug');hearts();}if(b.dataset.plushAction==='dance')say('¡Bailecito de dos peluchitos! Un pasito de Zezé, otro de Rubi… ¡y vuelta! 💃🕺','dance');}));
  document.addEventListener('click',e=>{const t=e.target.closest('.gift-action,.secret-envelope,.quiz-option,#albumPrev,#albumNext,.sky-star,.cat-pet-button');if(!t)return;if(t.matches('.gift-action'))react('gift');else if(t.matches('.secret-envelope'))react('letter');else if(t.matches('.quiz-option'))react('quiz');else if(t.matches('#albumPrev,#albumNext'))react('album');else if(t.matches('.sky-star'))react('star');else if(t.matches('.cat-pet-button'))react('cat');});
- window.rubiPlushReact=react;window.rubiPlushHint=hint;say('¡Holiii, Rubi! Somos tus dos peluchitos guardianes. Toca la carita, pide una pista o danos un abrazo. ♡','love');
+ window.rubiPlushReact=react;window.rubiPlushHint=hint;say('¡Holiii, Rubi! Somos tus Monchichis guardianes. Toca la carita, pide una pista o danos un abrazo. ♡','love');
 })();
 /* ETAPA 3: ALBUM CON ACABADO POLAROID */
 (function(){
