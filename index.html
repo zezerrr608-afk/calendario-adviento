@@ -148,6 +148,24 @@ footer{color:#e2c3bb}
 #modalExtra .music-note{font-size:38px;letter-spacing:12px;color:#a24d69;margin:8px}
 @media(max-width:420px){#modalExtra .timeline{gap:4px}#modalExtra .timeline div{font-size:10px;padding:8px 3px}#modalExtra .mini-polaroids span{min-height:56px}}
 
+
+/* AJUSTE DE ESTRUCTURA: LAS 24 PUERTITAS VUELVEN A SER EL CENTRO */
+header{padding:28px 18px 14px}
+header h1{margin:9px 0 4px}
+header .subtitle{font-size:clamp(22px,4vw,34px);line-height:1.15;margin:3px auto}
+header .signature{margin-top:7px}
+header .counter{margin-top:12px}
+main{padding-top:12px}
+.intro{margin-bottom:12px;font-size:15px;line-height:1.6}
+.ribbon{margin:8px auto 16px}
+.grid{margin:0 auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;grid-auto-flow:dense}
+.door{min-height:138px}
+.door:nth-child(5n+1){min-height:158px}
+.door:nth-child(7n+2){min-height:120px}
+.door:nth-child(24){grid-column:span 2;grid-row:span 2;min-height:292px}
+@media(max-width:650px){header{padding:24px 14px 12px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.door{min-height:120px}.door:nth-child(24){grid-column:span 2;min-height:250px}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.door:nth-child(24){grid-column:span 2;min-height:230px}}
+
 </style>
 </head>
 <body>
