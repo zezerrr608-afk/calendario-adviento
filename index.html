@@ -281,6 +281,47 @@ html{scroll-behavior:smooth}
 .heart-spark{position:fixed;z-index:30;pointer-events:none;left:var(--hx);top:var(--hy);font-size:var(--hs);line-height:1;filter:drop-shadow(0 2px 5px #26081755);animation:heartRise 950ms ease-out forwards;will-change:transform,opacity}
 @keyframes heartRise{0%{opacity:0;transform:translate(-50%,-20%) scale(.45) rotate(-12deg)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--hd)), -95px) scale(1.18) rotate(var(--hr))}}
 @media(prefers-reduced-motion:reduce){.heart-spark{animation:none;opacity:0}}
+
+/* ETAPAS 2 A 6: PERSONAJES, ALBUM, CARTAS, REGALOS Y MOVIL */
+.plush-interactive{pointer-events:auto;cursor:pointer;outline:none}
+.plush-interactive:focus-visible{outline:2px solid #f5dca8;outline-offset:5px;border-radius:18px}
+.plush-interactive .plush-couple{transition:filter .25s}
+.plush-interactive:hover .plush-couple,.plush-interactive.is-reacting .plush-couple{filter:drop-shadow(0 0 13px #f4c6d8aa);animation:plushBounce .65s ease}
+.plush-speech{max-width:165px;min-height:30px;margin:8px auto 0;padding:8px 10px;border:1px solid #e6c48a;border-radius:13px;background:#fff8ef;color:#71364a;font:12px/1.45 Georgia,serif;box-shadow:0 5px 16px #17071133;opacity:.94}
+@keyframes plushBounce{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-9px) rotate(-2deg)}70%{transform:translateY(2px) rotate(2deg)}}
+.album-frame.polaroid-frame{position:relative;padding:12px 12px 43px;border:0;border-radius:3px;background:#fffdf8;box-shadow:0 13px 30px #16071166;transform:rotate(-1deg);transition:transform .35s,box-shadow .35s}
+.album-frame.polaroid-frame:hover{transform:rotate(0) translateY(-3px);box-shadow:0 18px 34px #16071177}
+.album-frame.polaroid-frame img{height:285px;object-fit:contain;background:#eee4dc;border-radius:1px}
+#albumCaption{position:absolute;bottom:11px;left:10px;right:10px;padding:0;color:#71485a;font:italic 16px/1.2 Georgia,serif}
+#albumPosition{min-width:48px;font-variant-numeric:tabular-nums}
+.album-frame.photo-changing img{animation:polaroidSwap .38s ease both}
+@keyframes polaroidSwap{from{opacity:.25;transform:scale(.97) rotate(-1deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.secret-wrap{perspective:700px}
+.secret-envelope{position:relative;min-width:180px;transition:transform .25s,box-shadow .25s}
+.secret-envelope.is-open{background:linear-gradient(145deg,#fff4e9,#f5dce9);box-shadow:0 7px 18px #9a567033}
+.secret-message{transform-origin:top;animation:letterUnfold .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes letterUnfold{from{opacity:0;transform:rotateX(-18deg) translateY(-7px)}to{opacity:1;transform:rotateX(0) translateY(0)}}
+.modal.paper-motion-1 .paper{animation:paperPop .42s cubic-bezier(.2,.8,.2,1) both}
+.modal.paper-motion-2 .paper{animation:paperRise .5s ease both}
+.modal.paper-motion-3 .paper{animation:paperSoft .55s ease both}
+.modal.paper-motion-4 .paper{animation:paperFlip .48s ease both}
+@keyframes paperPop{from{opacity:0;transform:scale(.88) rotate(-2deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes paperRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes paperSoft{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:blur(0)}}
+@keyframes paperFlip{from{opacity:0;transform:perspective(700px) rotateY(-9deg)}to{opacity:1;transform:perspective(700px) rotateY(0)}}
+.door:focus-visible,.feature-controls button:focus-visible,.gift-action:focus-visible,.secret-envelope:focus-visible{outline:3px solid #ffe4a8;outline-offset:3px}
+@media(max-width:650px){
+ .album-frame.polaroid-frame{max-width: min(100%,390px);padding:9px 9px 40px}
+ .album-frame.polaroid-frame img{height:clamp(190px,58vw,245px)}
+ .feature-controls{gap:8px;flex-wrap:wrap}
+ .feature-controls button{min-height:42px;padding:10px 13px}
+ .gift-action,.secret-envelope,.cat-pet-button,.feature-main-button{min-height:44px}
+ .modal .paper{width:100%;margin:8px auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .plush-interactive:hover .plush-couple,.plush-interactive.is-reacting .plush-couple,.album-frame.photo-changing img,.secret-message,.modal.paper-motion-1 .paper,.modal.paper-motion-2 .paper,.modal.paper-motion-3 .paper,.modal.paper-motion-4 .paper{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -291,7 +332,7 @@ html{scroll-behavior:smooth}
  <span class="side-bauble bauble-a"></span><span class="side-bauble bauble-b"></span>
  <span class="side-caption">hecho con amor</span>
 </aside>
-<aside class="side-decoration side-right" id="rubi-side-right" aria-label="Zezé y Rubi en versión muñequitos de peluche">
+<aside class="side-decoration side-right plush-interactive" id="rubi-side-right" role="button" tabindex="0" aria-label="Toca a Zezé y Rubi para escuchar un mensajito">
  <div class="side-sparkles" aria-hidden="true">✧　♡　✦</div>
  <svg class="plush-couple" viewBox="0 0 260 218" role="img" aria-labelledby="plush-title plush-desc">
   <title id="plush-title">Muñequitos de peluche de Zezé y Rubi</title>
@@ -317,6 +358,7 @@ html{scroll-behavior:smooth}
   <g font-size="15"><text x="20" y="30">✦</text><text x="225" y="24">✧</text><text x="20" y="199">🐾</text><text x="220" y="198">🐶</text></g>
  </svg>
  <div class="plush-label">Zezé <span>♡</span> Rubi</div>
+ <div class="plush-speech" id="plushSpeech" aria-live="polite">Toca aquí ♡</div>
  <div class="side-pets" aria-hidden="true">🐈‍⬛　🐾　🐶</div>
 </aside>
 <header>
@@ -714,6 +756,64 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.rem
   }
  },{passive:true});
 })();
+
+/* ETAPA 2: REACCIONES DE ZEZE Y RUBI */
+(function(){
+ const couple=document.getElementById('rubi-side-right');
+ const speech=document.getElementById('plushSpeech');
+ if(couple&&speech){
+  const lines=['Zezé dice: te guardé un abrazo. ♡','Rubi, eres su persona favorita. 💗','¡Un besito de parte de los dos! 😘','Guillerma y Amy también mandan saluditos. 🐾','Nuestro corazoncito dice Z+R. ✨','Qué bonito es seguir sumando recuerdos.'];
+  let n=0;
+  const react=()=>{
+   speech.textContent=lines[n%lines.length];n++;
+   couple.classList.remove('is-reacting');void couple.offsetWidth;couple.classList.add('is-reacting');
+   window.setTimeout(()=>couple.classList.remove('is-reacting'),700);
+  };
+  couple.addEventListener('click',react);
+  couple.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();react();}});
+ }
+})();
+/* ETAPA 3: ALBUM CON ACABADO POLAROID */
+(function(){
+ const frame=document.querySelector('.album-frame');
+ const img=document.getElementById('albumPhoto');
+ if(frame&&img){
+  frame.classList.add('polaroid-frame');
+  const prev=document.getElementById('albumPrev'),next=document.getElementById('albumNext');
+  [prev,next].forEach(btn=>btn&&btn.addEventListener('click',()=>{
+   frame.classList.remove('photo-changing');void frame.offsetWidth;frame.classList.add('photo-changing');
+  }));
+  img.addEventListener('error',()=>{img.alt='Esta fotografía estará aquí cuando se agregue el archivo.';});
+  const caption=document.getElementById('albumCaption');if(caption)caption.setAttribute('aria-live','polite');
+ }
+})();
+/* ETAPA 4: SOBRES CON ESTADO DE APERTURA */
+(function(){
+ const original=window.addEventListener;
+ document.addEventListener('click',e=>{
+  const btn=e.target.closest('.secret-envelope');
+  if(!btn)return;
+  const msg=btn.nextElementSibling;
+  const open=msg&&!msg.hidden;
+  btn.classList.toggle('is-open',!!open);
+  btn.setAttribute('aria-expanded',String(!!open));
+ });
+})();
+/* ETAPA 5: ENTRADAS DISTINTAS PARA CADA REGALO */
+(function(){
+ const modal=document.getElementById('modal');
+ if(!modal)return;
+ const observer=new MutationObserver(()=>{
+  if(!modal.classList.contains('show'))return;
+  modal.classList.remove('paper-motion-1','paper-motion-2','paper-motion-3','paper-motion-4');
+  const dayText=document.getElementById('modalDay')?.textContent||'';
+  const match=dayText.match(/Día (\d+)/);
+  const day=match?Number(match[1]):1;
+  modal.classList.add('paper-motion-'+(((day-1)%4)+1));
+ });
+ observer.observe(modal,{attributes:true,attributeFilter:['class']});
+})();
+
 </script>
 </body>
 </html>
