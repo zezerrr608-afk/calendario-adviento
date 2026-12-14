@@ -913,7 +913,7 @@ function showSurprise(day){
  extra.innerHTML='';
  const art=document.createElement('div');art.className='surprise-art';art.textContent=item.sticker||'♡';extra.appendChild(art);
  if(item.detail){const d=document.createElement('div');d.className='surprise-detail';d.textContent=item.detail;extra.appendChild(d);}
- if(item.photos&&item.photos.length){const gallery=document.createElement('div');gallery.className=item.photos.length>1?'photo-gallery':'';item.photos.forEach(src=>{const img=document.createElement('img');img.className='memory-photo';img.src=src;img.alt='Fotografía de un recuerdo de Rubi y Zezé';img.loading='lazy';gallery.appendChild(img);});extra.appendChild(gallery);}
+ if(item.photos&&item.photos.length){const gallery=document.createElement('div');gallery.className=item.photos.length>1?'photo-gallery':'';item.photos.forEach(src=>{const img=document.createElement('img');img.className='memory-photo';img.src=src;img.alt=day===13?'':'Fotografía de un recuerdo de Rubi y Zezé';img.loading='lazy';gallery.appendChild(img);});extra.appendChild(gallery);}
  if(item.timeline){const t=document.createElement('div');t.className='timeline';item.timeline.forEach(line=>{const row=document.createElement('div');row.textContent=line;t.appendChild(row);});extra.appendChild(t);}
  if(item.link)addLink(item.link,item.linkLabel||'Abrir canción ♫');
  addGiftInteraction(day,extra);
